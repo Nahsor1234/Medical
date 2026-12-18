@@ -1,45 +1,35 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
+import { TrustStrip } from './components/TrustStrip';
 import { BranchesSection } from './components/BranchesSection';
 import { VermaServicesSection } from './components/VermaServicesSection';
 import { DoctorsSection } from './components/DoctorsSection';
-import { GallerySection } from './components/GallerySection';
 import { ContactSection, type BookingPrefill } from './components/ContactSection';
 import { Footer } from './components/Footer';
-import { LightboxModal } from './components/LightboxModal';
 import { Toast } from './components/Toast';
 import {
+  BOOKING_BRANCH_OPTIONS,
   BRANCHES,
+  DOCTOR_SERVICE,
   type BranchId,
   type Doctor,
 } from './data/storeData';
 
 function getBookingBranchOption(branchId: BranchId): string {
-  if (branchId === 'verma') return 'Verma Diagnostic Centre (Branch)';
-  if (branchId === 'radhika') return 'M/s Radhika Homeo Pharmacy (Branch)';
-  return 'M/s Gayatri Medical Store (Main Shop)';
+  if (branchId === 'verma') return BOOKING_BRANCH_OPTIONS[1];
+  if (branchId === 'radhika') return BOOKING_BRANCH_OPTIONS[2];
+  return BOOKING_BRANCH_OPTIONS[0];
 }
 
 export default function App() {
-  const [activeBranch, setActiveBranch] = useState<BranchId>('gayatri');
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [prefill, setPrefill] = useState<BookingPrefill | null>(null);
   const [toastMsg, setToastMsg] = useState('');
   const [toastVisible, setToastVisible] = useState(false);
-  const [lightbox, setLightbox] = useState<{ open: boolean; src: string; title: string }>({
-    open: false,
-    src: '',
-    title: '',
-  });
 
   const toastTimerRef = useRef<number | null>(null);
-  const lastLightboxTriggerRef = useRef<HTMLElement | null>(null);
   const prefillSeqRef = useRef(0);
-
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', 'daylight');
-  }, []);
 
   useEffect(() => {
     if (!drawerOpen) return;
@@ -98,34 +88,15 @@ export default function App() {
     [showToast]
   );
 
-  const openLightbox = useCallback(
-    (src: string, title: string, trigger?: HTMLElement | null) => {
-      lastLightboxTriggerRef.current = trigger ?? null;
-      setLightbox({ open: true, src, title });
-    },
-    []
-  );
-
-  const closeLightbox = useCallback(() => {
-    setLightbox((prev) => ({ ...prev, open: false }));
-    window.setTimeout(() => {
-      lastLightboxTriggerRef.current?.focus();
-    }, 0);
-  }, []);
-
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
-      if (e.key === 'Escape') {
-        if (lightbox.open) {
-          closeLightbox();
-        } else if (drawerOpen) {
-          setDrawerOpen(false);
-        }
+      if (e.key === 'Escape' && drawerOpen) {
+        setDrawerOpen(false);
       }
     }
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [lightbox.open, drawerOpen, closeLightbox]);
+  }, [drawerOpen]);
 
   const scrollToContactWithPrefill = useCallback(
     (service: string, branch: string, details: string, toastMessage?: string) => {
@@ -159,7 +130,7 @@ export default function App() {
   const handleRequestDoctorSlot = useCallback(
     (doctor: Doctor) => {
       scrollToContactWithPrefill(
-        'Doctor Consultation',
+        DOCTOR_SERVICE,
         getBookingBranchOption(doctor.branch),
         `Appointment request for ${doctor.name} (${doctor.specialty} — ${doctor.schedule})`,
         `Selected ${doctor.name}`
@@ -184,24 +155,17 @@ export default function App() {
       />
 
       <main id="main-content" className="flex-1">
-        <Hero
-          onCopy={copyText}
-          onOpenLightbox={openLightbox}
-        />
+        <Hero />
 
-        <BranchesSection
-          activeBranch={activeBranch}
-          onSelectBranch={setActiveBranch}
-          onEnquireBranch={handleEnquireBranch}
-          onOpenLightbox={openLightbox}
-        />
+        <TrustStrip />
+
+        <BranchesSection onEnquireBranch={handleEnquireBranch} />
 
         <VermaServicesSection
-          onOpenLightbox={openLightbox}
           onBookService={(serviceName) =>
             scrollToContactWithPrefill(
               'Lab Test / Home Sample Collection',
-              'Verma Diagnostic Centre (Branch)',
+              BOOKING_BRANCH_OPTIONS[1],
               serviceName,
               'Form set for Verma Diagnostic Centre'
             )
@@ -210,23 +174,10 @@ export default function App() {
 
         <DoctorsSection onRequestDoctorSlot={handleRequestDoctorSlot} />
 
-        <GallerySection onOpenLightbox={openLightbox} />
-
-        <ContactSection
-          prefill={prefill}
-          onCopy={copyText}
-          onNotify={showToast}
-        />
+        <ContactSection prefill={prefill} onCopy={copyText} onNotify={showToast} />
       </main>
 
-      <Footer onJumpBranch={setActiveBranch} />
-
-      <LightboxModal
-        isOpen={lightbox.open}
-        src={lightbox.src}
-        title={lightbox.title}
-        onClose={closeLightbox}
-      />
+      <Footer />
 
       <Toast message={toastMsg} visible={toastVisible} />
     </div>
