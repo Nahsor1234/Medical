@@ -55,10 +55,10 @@ export interface Helpline {
 }
 
 export const PHOTOS = {
-  gayatri: '/images/gayatri.jpg',
-  verma: '/images/verma.jpg',
+  gayatri: '/images/Img-1.png',
+  verma: '/images/Img-3.png',
   radhika: '/images/radhika.jpg',
-  lab: '/images/lab.jpg',
+  lab: '/images/Img-4.png',
 } as const;
 
 export const BRANCH_ORDER: BranchId[] = ['gayatri', 'verma', 'radhika'];
