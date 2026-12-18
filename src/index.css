@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-md-bg: var(--md-bg);
+  --color-md-surface: var(--md-surface);
+  --color-md-surface-high: var(--md-surface-high);
+  --color-md-surface-dim: var(--md-surface-dim);
+  --color-md-surface-dark: var(--md-surface-dark);
+  --color-md-surface-dark-2: var(--md-surface-dark-2);
+  --color-md-surface-dark-3: var(--md-surface-dark-3);
+  --color-md-outline: var(--md-outline);
+  --color-md-outline-dark: var(--md-outline-dark);
+  --color-md-on-surface: var(--md-on-surface);
+  --color-md-on-surface-muted: var(--md-on-surface-muted);
+  --color-md-on-dark: var(--md-on-dark);
+  --color-md-on-dark-muted: var(--md-on-dark-muted);
+  --color-md-primary: var(--md-primary);
+  --color-md-primary-hover: var(--md-primary-hover);
+  --color-md-on-primary: var(--md-on-primary);
+  --color-md-primary-container: var(--md-primary-container);
+  --color-md-on-primary-container: var(--md-on-primary-container);
+  --color-md-primary-on-dark: var(--md-primary-on-dark);
+  --color-md-primary-on-dark-hover: var(--md-primary-on-dark-hover);
+  --color-md-on-primary-dark: var(--md-on-primary-dark);
+  --color-md-secondary: var(--md-secondary);
+  --color-md-secondary-container: var(--md-secondary-container);
+  --color-md-on-secondary-container: var(--md-on-secondary-container);
+  --color-md-secondary-on-dark: var(--md-secondary-on-dark);
+  --color-md-secondary-container-dark: var(--md-secondary-container-dark);
+  --color-md-success: var(--md-success);
+  --color-md-success-bg: var(--md-success-bg);
+  --color-md-success-on-dark: var(--md-success-on-dark);
+  --color-md-error: var(--md-error);
+  --color-md-error-bg: var(--md-error-bg);
+
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+
+  --shadow-m3-sm: var(--md-shadow-sm);
+  --shadow-m3-md: var(--md-shadow-md);
+  --shadow-m3-lg: var(--md-shadow-lg);
+}
+
+:root,
+html[data-theme="balanced"] {
+  color-scheme: light dark;
+  --md-bg: #dce5e1;
+  --md-surface: #e7efea;
+  --md-surface-high: #f1f6f3;
+  --md-surface-dim: #cedad4;
+  --md-surface-dark: #162522;
+  --md-surface-dark-2: #203430;
+  --md-surface-dark-3: #29413c;
+  --md-outline: #b1c2ba;
+  --md-outline-dark: #334c46;
+  --md-on-surface: #15221f;
+  --md-on-surface-muted: #3f544e;
+  --md-on-dark: #ecf3f0;
+  --md-on-dark-muted: #afc3bc;
+  --md-primary: #0d6659;
+  --md-primary-hover: #0a5247;
+  --md-on-primary: #f2faf7;
+  --md-primary-container: #c1e5dc;
+  --md-on-primary-container: #0a3730;
+  --md-primary-on-dark: #74dec9;
+  --md-primary-on-dark-hover: #90e8d7;
+  --md-on-primary-dark: #0a2520;
+  --md-secondary: #a64d2d;
+  --md-secondary-container: #f2dbd2;
+  --md-on-secondary-container: #4e1e0e;
+  --md-secondary-on-dark: #f2af94;
+  --md-secondary-container-dark: #3e261e;
+  --md-success: #196b3f;
+  --md-success-bg: #cbead8;
+  --md-success-on-dark: #7ee0a8;
+  --md-error: #b3261e;
+  --md-error-bg: #f6d8d5;
+  --md-shadow-sm: 0 2px 8px rgba(18, 34, 30, 0.08);
+  --md-shadow-md: 0 8px 24px rgba(18, 34, 30, 0.12);
+  --md-shadow-lg: 0 18px 42px rgba(12, 24, 21, 0.28);
+}
+
+html[data-theme="dusk"] {
+  color-scheme: dark;
+  --md-bg: #131d1b;
+  --md-surface: #1a2724;
+  --md-surface-high: #22332f;
+  --md-surface-dim: #101917;
+  --md-surface-dark: #0f1715;
+  --md-surface-dark-2: #182522;
+  --md-surface-dark-3: #223430;
+  --md-outline: #324944;
+  --md-outline-dark: #2c413c;
+  --md-on-surface: #e7f0ec;
+  --md-on-surface-muted: #a6bcb5;
+  --md-on-dark: #eef5f2;
+  --md-on-dark-muted: #a6bcb5;
+  --md-primary: #6ad8c3;
+  --md-primary-hover: #87e5d3;
+  --md-on-primary: #09241f;
+  --md-primary-container: #18423b;
+  --md-on-primary-container: #c4f0e7;
+  --md-primary-on-dark: #6ad8c3;
+  --md-primary-on-dark-hover: #87e5d3;
+  --md-on-primary-dark: #09241f;
+  --md-secondary: #eeaa8f;
+  --md-secondary-container: #45271d;
+  --md-on-secondary-container: #fad9cb;
+  --md-secondary-on-dark: #eeaa8f;
+  --md-secondary-container-dark: #3d231a;
+  --md-success: #79dfa4;
+  --md-success-bg: #193c29;
+  --md-success-on-dark: #79dfa4;
+  --md-error: #f2b8b5;
+  --md-error-bg: #4a1c1a;
+  --md-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+  --md-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.36);
+  --md-shadow-lg: 0 20px 46px rgba(0, 0, 0, 0.5);
+}
+
+html[data-theme="daylight"] {
+  color-scheme: light;
+  --md-bg: #ebf1ee;
+  --md-surface: #f4f8f6;
+  --md-surface-high: #fafcfb;
+  --md-surface-dim: #dde7e2;
+  --md-surface-dark: #1c2e2a;
+  --md-surface-dark-2: #253c37;
+  --md-surface-dark-3: #2f4b45;
+  --md-outline: #c1d0c9;
+  --md-outline-dark: #38534d;
+  --md-on-surface: #14211e;
+  --md-on-surface-muted: #455b55;
+  --md-on-dark: #eef5f2;
+  --md-on-dark-muted: #b2c6bf;
+  --md-primary: #0b5e52;
+  --md-primary-hover: #084a40;
+  --md-on-primary: #f4faf8;
+  --md-primary-container: #caeae2;
+  --md-on-primary-container: #08352e;
+  --md-primary-on-dark: #76dfcb;
+  --md-primary-on-dark-hover: #94ead9;
+  --md-on-primary-dark: #0a241f;
+  --md-secondary: #9f4829;
+  --md-secondary-container: #f5e0d8;
+  --md-on-secondary-container: #4d1d0d;
+  --md-secondary-on-dark: #f2af94;
+  --md-secondary-container-dark: #3e261e;
+  --md-success: #16653a;
+  --md-success-bg: #ceecd9;
+  --md-success-on-dark: #7ee0a8;
+  --md-error: #b3261e;
+  --md-error-bg: #f8d9d6;
+  --md-shadow-sm: 0 2px 8px rgba(18, 34, 30, 0.06);
+  --md-shadow-md: 0 8px 22px rgba(18, 34, 30, 0.1);
+  --md-shadow-lg: 0 18px 42px rgba(12, 24, 21, 0.24);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--md-bg);
+    color: var(--md-on-surface);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--md-primary);
+    outline-offset: 2px;
+  }
+}
+
+.band-dark :focus-visible {
+  outline-color: var(--md-primary-on-dark);
+}

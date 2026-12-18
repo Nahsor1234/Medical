@@ -1,0 +1,6 @@
+{
+  "name": "M/s Gayatri Medical Store",
+  "description": "24×7 Chemist & Druggist opposite Uttar Latabari Rural Hospital, Kalchini, Alipurduar, with branches Verma Diagnostic Centre and M/s Radhika Homeo Pharmacy.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
