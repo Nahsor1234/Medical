@@ -1,67 +1,29 @@
-import { CalendarPlus, Clock, Contrast, Copy, Moon, Phone, Star, Sun, ZoomIn } from 'lucide-react';
-import { PHOTOS, type ThemeMode } from '../data/storeData';
+import { CalendarPlus, Clock, Copy, Phone, Star, ZoomIn } from 'lucide-react';
+import { PHOTOS } from '../data/storeData';
 import { SafeImage } from './SafeImage';
 
 interface HeroProps {
-  theme: ThemeMode;
-  onThemeChange: (theme: ThemeMode) => void;
   onCopy: (text: string, label: string) => void;
   onOpenLightbox: (src: string, title: string, trigger?: HTMLElement | null) => void;
 }
 
-const THEME_OPTIONS: { value: ThemeMode; label: string; title: string }[] = [
-  { value: 'balanced', label: 'Balanced', title: 'Balanced tonal theme (hybrid)' },
-  { value: 'dusk', label: 'Dusk', title: 'Dusk dark tonal theme' },
-  { value: 'daylight', label: 'Daylight', title: 'Daylight tonal theme' },
-];
-
-export function Hero({ theme, onThemeChange, onCopy, onOpenLightbox }: HeroProps) {
+export function Hero({ onCopy, onOpenLightbox }: HeroProps) {
   return (
     <section
       id="top"
       className="band-dark bg-md-surface-dark text-md-on-dark border-b border-md-outline-dark py-10 sm:py-14 lg:py-16"
     >
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-        {/* Top utility row: quiet hours/rating + tonal theme selector */}
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm font-medium text-md-on-dark-muted">
-            <span className="inline-flex items-center gap-1.5 text-md-success-on-dark">
-              <Clock className="w-4 h-4 shrink-0" aria-hidden="true" />
-              Open 24 Hours • Mon–Sun
-            </span>
-            <span className="inline-flex items-center gap-1.5 tabular-nums">
-              <Star className="w-4 h-4 text-md-secondary-on-dark shrink-0" aria-hidden="true" />
-              4.3★ Google • 4.1★ Justdial
-            </span>
-          </div>
-
-          <div
-            className="hidden md:inline-flex items-center p-1 rounded-full bg-md-surface-dark-2 border border-md-outline-dark gap-0.5 shrink-0"
-            role="group"
-            aria-label="Surface tone"
-          >
-            {THEME_OPTIONS.map((opt) => {
-              const active = theme === opt.value;
-              const Icon = opt.value === 'dusk' ? Moon : opt.value === 'daylight' ? Sun : Contrast;
-              return (
-                <button
-                  key={opt.value}
-                  type="button"
-                  onClick={() => onThemeChange(opt.value)}
-                  aria-pressed={active}
-                  title={opt.title}
-                  className={`h-8 px-3 rounded-full text-xs font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 ${
-                    active
-                      ? 'bg-md-primary-on-dark text-md-on-primary-dark'
-                      : 'text-md-on-dark-muted hover:text-md-on-dark'
-                  }`}
-                >
-                  <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>{opt.label}</span>
-                </button>
-              );
-            })}
-          </div>
+        {/* Top status row */}
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm font-medium text-md-on-dark-muted mb-7">
+          <span className="inline-flex items-center gap-1.5 text-md-success-on-dark">
+            <Clock className="w-4 h-4 shrink-0" aria-hidden="true" />
+            Open 24 Hours • Mon–Sun
+          </span>
+          <span className="inline-flex items-center gap-1.5 tabular-nums">
+            <Star className="w-4 h-4 text-md-secondary-on-dark shrink-0" aria-hidden="true" />
+            4.3★ Google • 4.1★ Justdial
+          </span>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">

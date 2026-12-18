@@ -1,5 +1,3 @@
-export type ThemeMode = 'balanced' | 'dusk' | 'daylight';
-
 export type BranchId = 'gayatri' | 'verma' | 'radhika';
 
 export interface Branch {
@@ -16,7 +14,7 @@ export interface Branch {
   hours: string;
   phones: string[];
   services: string[];
-  mapQuery: string;
+  mapQuery?: string;
   miniSubtitle: string;
   doctorCountLabel: string;
 }
@@ -114,7 +112,6 @@ export const BRANCHES: Record<BranchId, Branch> = {
       'Pathology (Blood, Urine & Stool)',
       'Home Sample Collection',
     ],
-    mapQuery: 'Uttar+Latabari+Rural+Hospital+Kalchini+Alipurduar',
     miniSubtitle: 'USG, X-Ray, ECG, Echo & Pathology',
     doctorCountLabel: '7 Visiting Doctors',
   },
@@ -138,7 +135,6 @@ export const BRANCHES: Record<BranchId, Branch> = {
       'BHMS Doctor Consultation',
       'Paytm & UPI Accepted',
     ],
-    mapQuery: 'Uttar+Latabari+Rural+Hospital+Kalchini+Alipurduar',
     miniSubtitle: 'Homoeopathic remedies & BHMS care',
     doctorCountLabel: '1 Visiting Doctor',
   },

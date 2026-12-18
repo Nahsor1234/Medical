@@ -2,8 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { BranchesSection } from './components/BranchesSection';
+import { VermaServicesSection } from './components/VermaServicesSection';
 import { DoctorsSection } from './components/DoctorsSection';
-import { DiagnosticsSection } from './components/DiagnosticsSection';
 import { GallerySection } from './components/GallerySection';
 import { ContactSection, type BookingPrefill } from './components/ContactSection';
 import { Footer } from './components/Footer';
@@ -13,22 +13,7 @@ import {
   BRANCHES,
   type BranchId,
   type Doctor,
-  type ThemeMode,
 } from './data/storeData';
-
-const THEME_STORAGE_KEY = 'gayatri_m3_theme';
-
-function readInitialTheme(): ThemeMode {
-  try {
-    const stored = localStorage.getItem(THEME_STORAGE_KEY);
-    if (stored === 'balanced' || stored === 'dusk' || stored === 'daylight') {
-      return stored;
-    }
-  } catch {
-    // Ignore storage errors (e.g. private mode)
-  }
-  return 'balanced';
-}
 
 function getBookingBranchOption(branchId: BranchId): string {
   if (branchId === 'verma') return 'Verma Diagnostic Centre (Branch)';
@@ -37,10 +22,8 @@ function getBookingBranchOption(branchId: BranchId): string {
 }
 
 export default function App() {
-  const [theme, setTheme] = useState<ThemeMode>(readInitialTheme);
   const [activeBranch, setActiveBranch] = useState<BranchId>('gayatri');
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [selectedTests, setSelectedTests] = useState<string[]>([]);
   const [prefill, setPrefill] = useState<BookingPrefill | null>(null);
   const [toastMsg, setToastMsg] = useState('');
   const [toastVisible, setToastVisible] = useState(false);
@@ -55,13 +38,8 @@ export default function App() {
   const prefillSeqRef = useRef(0);
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    try {
-      localStorage.setItem(THEME_STORAGE_KEY, theme);
-    } catch {
-      // Ignore storage errors
-    }
-  }, [theme]);
+    document.documentElement.setAttribute('data-theme', 'daylight');
+  }, []);
 
   useEffect(() => {
     if (!drawerOpen) return;
@@ -190,27 +168,6 @@ export default function App() {
     [scrollToContactWithPrefill]
   );
 
-  const handleToggleTest = useCallback((label: string) => {
-    setSelectedTests((prev) =>
-      prev.includes(label) ? prev.filter((item) => item !== label) : [...prev, label]
-    );
-  }, []);
-
-  const handleBookSelectedTests = useCallback(() => {
-    const details =
-      selectedTests.length > 0
-        ? `Requested tests / home sample collection: ${selectedTests.join(', ')}`
-        : 'Home Sample Collection / Pathology test booking enquiry';
-    scrollToContactWithPrefill(
-      'Lab Test / Home Sample Collection',
-      'Verma Diagnostic Centre (Branch)',
-      details,
-      selectedTests.length > 0
-        ? `${selectedTests.length} test${selectedTests.length === 1 ? '' : 's'} added to booking form`
-        : 'Form ready for Verma Diagnostic Centre'
-    );
-  }, [selectedTests, scrollToContactWithPrefill]);
-
   return (
     <div className="min-h-screen flex flex-col bg-md-bg text-md-on-surface">
       <a
@@ -221,8 +178,6 @@ export default function App() {
       </a>
 
       <Header
-        theme={theme}
-        onThemeChange={setTheme}
         drawerOpen={drawerOpen}
         onOpenDrawer={() => setDrawerOpen(true)}
         onCloseDrawer={() => setDrawerOpen(false)}
@@ -230,8 +185,6 @@ export default function App() {
 
       <main id="main-content" className="flex-1">
         <Hero
-          theme={theme}
-          onThemeChange={setTheme}
           onCopy={copyText}
           onOpenLightbox={openLightbox}
         />
@@ -243,14 +196,19 @@ export default function App() {
           onOpenLightbox={openLightbox}
         />
 
-        <DoctorsSection onRequestDoctorSlot={handleRequestDoctorSlot} />
-
-        <DiagnosticsSection
-          selectedTests={selectedTests}
-          onToggleTest={handleToggleTest}
-          onBookSelected={handleBookSelectedTests}
+        <VermaServicesSection
           onOpenLightbox={openLightbox}
+          onBookService={(serviceName) =>
+            scrollToContactWithPrefill(
+              'Lab Test / Home Sample Collection',
+              'Verma Diagnostic Centre (Branch)',
+              serviceName,
+              'Form set for Verma Diagnostic Centre'
+            )
+          }
         />
+
+        <DoctorsSection onRequestDoctorSlot={handleRequestDoctorSlot} />
 
         <GallerySection onOpenLightbox={openLightbox} />
 

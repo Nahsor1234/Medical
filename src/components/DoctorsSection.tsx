@@ -42,7 +42,7 @@ export function DoctorsSection({ onRequestDoctorSlot }: DoctorsSectionProps) {
   return (
     <section
       id="doctors"
-      className="py-14 sm:py-16 lg:py-20 bg-md-surface border-y border-md-outline"
+      className="py-14 sm:py-16 lg:py-20 bg-md-bg border-y border-md-outline"
     >
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         <div className="max-w-[680px] mb-8">
@@ -158,11 +158,11 @@ export function DoctorsSection({ onRequestDoctorSlot }: DoctorsSectionProps) {
           )}
         </div>
 
-        {/* Doctor Grid or Empty State */}
+        {/* Compact Doctor Directory */}
         {filteredDoctors.length === 0 ? (
-          <div className="rounded-3xl bg-md-surface-high border border-dashed border-md-outline py-14 px-6 text-center flex flex-col items-center gap-3">
-            <SearchX className="w-10 h-10 text-md-on-surface-muted opacity-80" aria-hidden="true" />
-            <h3 className="font-display text-lg font-bold text-md-on-surface">
+          <div className="rounded-2xl bg-md-surface-high border border-dashed border-md-outline py-10 px-6 text-center flex flex-col items-center gap-2.5">
+            <SearchX className="w-8 h-8 text-md-on-surface-muted opacity-80" aria-hidden="true" />
+            <h3 className="font-display text-base font-bold text-md-on-surface">
               No matching doctors found
             </h3>
             <p className="text-sm text-md-on-surface-muted max-w-[40ch]">
@@ -171,71 +171,65 @@ export function DoctorsSection({ onRequestDoctorSlot }: DoctorsSectionProps) {
             <button
               type="button"
               onClick={handleReset}
-              className="mt-2 inline-flex items-center gap-2 h-10 px-5 rounded-full bg-md-primary text-md-on-primary hover:bg-md-primary-hover text-sm font-semibold transition-colors cursor-pointer"
+              className="mt-1 inline-flex items-center gap-2 h-9 px-4 rounded-full bg-md-primary text-md-on-primary hover:bg-md-primary-hover text-xs font-semibold transition-colors cursor-pointer"
             >
-              <RotateCcw className="w-4 h-4" aria-hidden="true" />
+              <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
               Reset All Filters
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
             {filteredDoctors.map((doc) => (
               <article
                 key={doc.id}
-                className="rounded-2xl bg-md-surface-high border border-md-outline p-5 flex flex-col justify-between gap-4 hover:border-md-primary/60 hover:shadow-m3-sm transition-all"
+                className="rounded-xl bg-md-surface-high border border-md-outline px-3.5 py-3 flex items-center justify-between gap-3 hover:border-md-primary/60 transition-colors"
               >
-                <div className="flex flex-col gap-2.5">
-                  <div className="flex items-start justify-between gap-2">
-                    <span
-                      className={`text-[0.7rem] font-bold uppercase tracking-wider ${
-                        doc.branch === 'gayatri'
-                          ? 'text-md-primary'
-                          : doc.branch === 'verma'
-                            ? 'text-md-secondary'
-                            : 'text-md-on-surface-muted'
-                      }`}
-                    >
-                      {doc.branchLabel}
+                <div className="min-w-0 flex-1 flex flex-col gap-0.5">
+                  <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                    <h3 className="font-display text-[0.94rem] font-bold text-md-on-surface leading-snug">
+                      {doc.name}
+                    </h3>
+                    <span className="text-xs font-semibold text-md-primary leading-snug">
+                      {doc.specialty}
                     </span>
                   </div>
 
-                  <div>
-                    <h3 className="font-display text-lg font-bold text-md-on-surface leading-snug">
-                      {doc.name}
-                    </h3>
-                    <p className="text-sm font-semibold text-md-primary mt-0.5">{doc.specialty}</p>
-                  </div>
-
-                  <p className="text-xs sm:text-[0.82rem] leading-relaxed text-md-on-surface-muted">
+                  <p className="text-[0.76rem] leading-snug text-md-on-surface-muted">
                     {doc.qual}
                     {doc.reg ? (
-                      <>
-                        <br />
-                        <span className="font-medium text-md-on-surface/85 tabular-nums">
-                          {doc.reg}
-                        </span>
-                      </>
+                      <span className="font-medium text-md-on-surface/80 tabular-nums">
+                        {' '}
+                        • {doc.reg}
+                      </span>
                     ) : null}
                   </p>
+
+                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 pt-0.5 text-[0.75rem]">
+                    <span
+                      className={`inline-flex items-center gap-1 font-semibold tabular-nums ${
+                        doc.branch === 'verma'
+                          ? 'text-md-secondary'
+                          : doc.branch === 'gayatri'
+                            ? 'text-md-primary'
+                            : 'text-md-on-surface'
+                      }`}
+                    >
+                      <CalendarClock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      {doc.schedule}
+                    </span>
+                    <span className="text-md-on-surface-muted">• {doc.branchLabel}</span>
+                  </div>
                 </div>
 
-                <div className="pt-3 border-t border-md-outline/70 flex flex-col gap-3">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-md-on-surface tabular-nums">
-                    <CalendarClock
-                      className="w-4 h-4 text-md-primary shrink-0"
-                      aria-hidden="true"
-                    />
-                    <span>{doc.schedule}</span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => onRequestDoctorSlot(doc)}
-                    className="w-full h-10 rounded-full bg-md-primary-container text-md-on-primary-container hover:bg-md-primary hover:text-md-on-primary text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-                  >
-                    <CalendarPlus className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                    Request Slot
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  onClick={() => onRequestDoctorSlot(doc)}
+                  aria-label={`Request slot with ${doc.name}`}
+                  className="shrink-0 h-9 px-3 rounded-full bg-md-primary-container text-md-on-primary-container hover:bg-md-primary hover:text-md-on-primary text-xs font-semibold inline-flex items-center justify-center gap-1 transition-colors whitespace-nowrap cursor-pointer"
+                >
+                  <CalendarPlus className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>Slot</span>
+                </button>
               </article>
             ))}
           </div>

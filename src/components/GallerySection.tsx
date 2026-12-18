@@ -29,7 +29,7 @@ const TRUST_ITEMS = [
 
 export function GallerySection({ onOpenLightbox }: GallerySectionProps) {
   return (
-    <section id="gallery" className="py-14 sm:py-16 lg:py-20 bg-md-bg">
+    <section id="gallery" className="py-14 sm:py-16 lg:py-20 bg-md-surface">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         <div className="max-w-[680px] mb-8">
           <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-md-primary mb-2">

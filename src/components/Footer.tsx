@@ -34,24 +34,6 @@ export function Footer({ onJumpBranch }: FooterProps) {
                   M/s Gayatri Medical Store (Main Shop)
                 </a>
               </li>
-              <li>
-                <a
-                  href="#branches"
-                  onClick={() => onJumpBranch('verma')}
-                  className="hover:text-md-on-dark transition-colors"
-                >
-                  Verma Diagnostic Centre (Branch)
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#branches"
-                  onClick={() => onJumpBranch('radhika')}
-                  className="hover:text-md-on-dark transition-colors"
-                >
-                  M/s Radhika Homeo Pharmacy (Branch)
-                </a>
-              </li>
             </ul>
           </div>
 
@@ -66,8 +48,8 @@ export function Footer({ onJumpBranch }: FooterProps) {
                 </a>
               </li>
               <li>
-                <a href="#diagnostics" className="hover:text-md-on-dark transition-colors">
-                  Ultrasound, X-Ray &amp; Pathology
+                <a href="#gallery" className="hover:text-md-on-dark transition-colors">
+                  Shop Photos &amp; Signage
                 </a>
               </li>
               <li>

@@ -212,71 +212,19 @@ export function BranchesSection({
                 <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
                 Call {current.phones[0].slice(0, 5)} {current.phones[0].slice(5)}
               </a>
-              <a
-                href={`https://www.google.com/maps/search/?api=1&query=${current.mapQuery}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 h-11 px-4 rounded-full border border-md-outline bg-md-surface text-md-on-surface hover:bg-md-surface-dim text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
-              >
-                <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
-                Directions
-              </a>
+              {current.mapQuery && (
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${current.mapQuery}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1.5 h-11 px-4 rounded-full border border-md-outline bg-md-surface text-md-on-surface hover:bg-md-surface-dim text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
+                >
+                  <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  Directions
+                </a>
+              )}
             </div>
           </div>
-        </div>
-
-        {/* Quick 3-Branch Overview Cards */}
-        <div
-          className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5"
-          aria-label="Quick branch overview"
-        >
-          {BRANCH_ORDER.map((id) => {
-            const b = BRANCHES[id];
-            const selected = activeBranch === id;
-            return (
-              <button
-                key={id}
-                type="button"
-                onClick={() => onSelectBranch(id)}
-                className={`text-left p-5 rounded-2xl border transition-all cursor-pointer flex flex-col gap-1.5 ${
-                  selected
-                    ? 'bg-md-primary-container border-md-primary text-md-on-primary-container shadow-m3-sm'
-                    : 'bg-md-surface-high border-md-outline text-md-on-surface hover:bg-md-surface hover:border-md-primary/60'
-                }`}
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span
-                    className={`text-[0.7rem] font-bold uppercase tracking-wider ${
-                      selected
-                        ? 'text-md-on-primary-container'
-                        : b.isMain
-                          ? 'text-md-primary'
-                          : 'text-md-secondary'
-                    }`}
-                  >
-                    {b.tagLabel}
-                  </span>
-                  <span
-                    className={`text-xs font-medium tabular-nums ${
-                      selected ? 'text-md-on-primary-container/85' : 'text-md-on-surface-muted'
-                    }`}
-                  >
-                    {b.doctorCountLabel}
-                  </span>
-                </div>
-                <strong className="font-display text-base font-bold leading-snug">
-                  {b.name}
-                </strong>
-                <span
-                  className={`text-xs ${
-                    selected ? 'text-md-on-primary-container/90' : 'text-md-on-surface-muted'
-                  }`}
-                >
-                  {b.miniSubtitle}
-                </span>
-              </button>
-            );
-          })}
         </div>
       </div>
     </section>

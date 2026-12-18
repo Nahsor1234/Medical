@@ -115,7 +115,7 @@ export function ContactSection({ prefill, onCopy, onNotify }: ContactSectionProp
   return (
     <section
       id="contact"
-      className="py-14 sm:py-16 lg:py-20 bg-md-surface border-t border-md-outline"
+      className="py-14 sm:py-16 lg:py-20 bg-md-bg border-t border-md-outline"
     >
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         <div className="max-w-[680px] mb-8">

@@ -1,10 +1,7 @@
 import { useEffect, useRef } from 'react';
-import { Contrast, Menu, Moon, Phone, Plus, Sun, X } from 'lucide-react';
-import type { ThemeMode } from '../data/storeData';
+import { Menu, Phone, Plus, X } from 'lucide-react';
 
 interface HeaderProps {
-  theme: ThemeMode;
-  onThemeChange: (theme: ThemeMode) => void;
   drawerOpen: boolean;
   onOpenDrawer: () => void;
   onCloseDrawer: () => void;
@@ -13,26 +10,11 @@ interface HeaderProps {
 const NAV_LINKS = [
   { href: '#branches', label: 'Branches', drawerLabel: 'Our 3 Locations' },
   { href: '#doctors', label: 'Doctors', drawerLabel: 'Visiting Doctors (14)' },
-  { href: '#diagnostics', label: 'Diagnostics', drawerLabel: 'Verma Diagnostics & Lab' },
   { href: '#gallery', label: 'Photos', drawerLabel: 'Shop Photos' },
   { href: '#contact', label: 'Contact', drawerLabel: 'Book Appointment / Call' },
 ];
 
-const THEME_OPTIONS: { value: ThemeMode; label: string; title: string }[] = [
-  { value: 'balanced', label: 'Balanced', title: 'Balanced tonal theme (hybrid)' },
-  { value: 'dusk', label: 'Dusk', title: 'Dusk dark tonal theme' },
-  { value: 'daylight', label: 'Daylight', title: 'Daylight tonal theme' },
-];
-
-function ThemeIcon({ mode }: { mode: ThemeMode }) {
-  if (mode === 'dusk') return <Moon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />;
-  if (mode === 'daylight') return <Sun className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />;
-  return <Contrast className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />;
-}
-
 export function Header({
-  theme,
-  onThemeChange,
   drawerOpen,
   onOpenDrawer,
   onCloseDrawer,
@@ -147,34 +129,6 @@ export function Header({
             </a>
           ))}
         </nav>
-
-        <div className="border-t border-md-outline-dark pt-4">
-          <span className="block text-xs font-semibold uppercase tracking-wider text-md-on-dark-muted mb-2.5">
-            Surface Tone
-          </span>
-          <div className="grid grid-cols-3 gap-1.5 p-1 rounded-full bg-md-surface-dark-2 border border-md-outline-dark" role="group" aria-label="Surface tone">
-            {THEME_OPTIONS.map((opt) => {
-              const active = theme === opt.value;
-              return (
-                <button
-                  key={opt.value}
-                  type="button"
-                  onClick={() => onThemeChange(opt.value)}
-                  aria-pressed={active}
-                  title={opt.title}
-                  className={`h-9 rounded-full text-xs font-semibold inline-flex items-center justify-center gap-1 transition-colors whitespace-nowrap ${
-                    active
-                      ? 'bg-md-primary-on-dark text-md-on-primary-dark'
-                      : 'text-md-on-dark-muted hover:text-md-on-dark'
-                  }`}
-                >
-                  <ThemeIcon mode={opt.value} />
-                  <span>{opt.label}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
 
         <a
           href="tel:+917363099741"
