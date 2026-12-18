@@ -53,8 +53,10 @@ export function GallerySection({ onOpenLightbox }: GallerySectionProps) {
               className="group text-left rounded-2xl overflow-hidden bg-md-surface-high border border-md-outline hover:border-md-primary/60 hover:shadow-m3-sm transition-all flex flex-col cursor-pointer"
             >
               <div
-                className={`relative w-full overflow-hidden bg-md-surface-dark-2 ${
-                  item.id === 'verma' ? 'aspect-[3/4] sm:aspect-[4/3]' : 'aspect-[4/3]'
+                className={`relative w-full overflow-hidden ${
+                  item.id === 'verma'
+                    ? 'aspect-[3/1] bg-md-surface-high'
+                    : 'aspect-[4/3] bg-md-surface-dark-2'
                 }`}
               >
                 <SafeImage
@@ -63,7 +65,7 @@ export function GallerySection({ onOpenLightbox }: GallerySectionProps) {
                   loading="lazy"
                   className={`w-full h-full transition-transform duration-300 ${
                     item.id === 'verma'
-                      ? 'object-contain'
+                      ? 'object-cover object-center'
                       : 'object-cover group-hover:scale-[1.04]'
                   }`}
                 />
