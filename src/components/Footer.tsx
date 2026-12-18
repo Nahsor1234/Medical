@@ -1,10 +1,8 @@
-import type { BranchId } from '../data/storeData';
+import { BRANCHES, BRANCH_ORDER, MAIN_PHONE, formatPhoneDisplay } from '../data/storeData';
 
-interface FooterProps {
-  onJumpBranch: (branchId: BranchId) => void;
-}
+const CALL_LABEL = formatPhoneDisplay(MAIN_PHONE).replace('+91 ', '');
 
-export function Footer({ onJumpBranch }: FooterProps) {
+export function Footer() {
   return (
     <footer className="band-dark bg-md-surface-dark text-md-on-dark border-t border-md-outline-dark pt-12 pb-8">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
@@ -14,9 +12,7 @@ export function Footer({ onJumpBranch }: FooterProps) {
               M/s Gayatri Medical Store
             </h3>
             <p className="text-sm leading-relaxed text-md-on-dark-muted max-w-[42ch]">
-              Main 24×7 Chemist &amp; Druggist opposite Uttar Latabari Rural Hospital, Kalchini,
-              Alipurduar, West Bengal. Serving patients alongside our branches Verma Diagnostic
-              Centre and M/s Radhika Homeo Pharmacy.
+              24×7 Chemist &amp; Druggist, Kalchini, Alipurduar, West Bengal.
             </p>
           </div>
 
@@ -25,15 +21,14 @@ export function Footer({ onJumpBranch }: FooterProps) {
               Our Locations
             </h3>
             <ul className="flex flex-col gap-2 text-sm text-md-on-dark-muted">
-              <li>
-                <a
-                  href="#branches"
-                  onClick={() => onJumpBranch('gayatri')}
-                  className="hover:text-md-on-dark transition-colors"
-                >
-                  M/s Gayatri Medical Store (Main Shop)
-                </a>
-              </li>
+              {BRANCH_ORDER.map((id) => (
+                <li key={id}>
+                  <a href={`#branch-${id}`} className="hover:text-md-on-dark transition-colors">
+                    {BRANCHES[id].name}
+                    {BRANCHES[id].isMain ? ' (Main Shop)' : ''}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -43,18 +38,18 @@ export function Footer({ onJumpBranch }: FooterProps) {
             </h3>
             <ul className="flex flex-col gap-2 text-sm text-md-on-dark-muted">
               <li>
+                <a href="#verma-services" className="hover:text-md-on-dark transition-colors">
+                  Diagnostic Services
+                </a>
+              </li>
+              <li>
                 <a href="#doctors" className="hover:text-md-on-dark transition-colors">
                   Visiting Doctors Schedule
                 </a>
               </li>
               <li>
-                <a href="#gallery" className="hover:text-md-on-dark transition-colors">
-                  Shop Photos &amp; Signage
-                </a>
-              </li>
-              <li>
                 <a href="#contact" className="hover:text-md-on-dark transition-colors">
-                  Home Sample Collection
+                  Enquiries &amp; Home Sample Collection
                 </a>
               </li>
             </ul>
@@ -66,10 +61,10 @@ export function Footer({ onJumpBranch }: FooterProps) {
           <span>
             Please call{' '}
             <a
-              href="tel:+917363099741"
+              href={`tel:+91${MAIN_PHONE}`}
               className="font-semibold text-md-on-dark hover:text-md-primary-on-dark tabular-nums"
             >
-              73630 99741
+              {CALL_LABEL}
             </a>{' '}
             to confirm doctor timings before travelling.
           </span>

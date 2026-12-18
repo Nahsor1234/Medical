@@ -1,29 +1,31 @@
-import { CalendarPlus, Clock, Copy, Phone, Star, ZoomIn } from 'lucide-react';
-import { PHOTOS } from '../data/storeData';
+import { CalendarCheck, Clock, MessageCircle, Phone } from 'lucide-react';
+import {
+  BRANCHES,
+  DOCTORS,
+  MAIN_PHONE,
+  WHATSAPP_URL,
+  formatPhoneDisplay,
+  getTodayName,
+  isAvailableToday,
+} from '../data/storeData';
 import { SafeImage } from './SafeImage';
 
-interface HeroProps {
-  onCopy: (text: string, label: string) => void;
-  onOpenLightbox: (src: string, title: string, trigger?: HTMLElement | null) => void;
-}
+const CALL_LABEL = formatPhoneDisplay(MAIN_PHONE).replace('+91 ', '');
 
-export function Hero({ onCopy, onOpenLightbox }: HeroProps) {
+export function Hero() {
+  const today = getTodayName();
+  const todaysDoctors = DOCTORS.filter((doc) => isAvailableToday(doc, today));
+  const shop = BRANCHES.gayatri;
+
   return (
     <section
       id="top"
       className="band-dark bg-md-surface-dark text-md-on-dark border-b border-md-outline-dark py-10 sm:py-14 lg:py-16"
     >
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
-        {/* Top status row */}
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm font-medium text-md-on-dark-muted mb-7">
-          <span className="inline-flex items-center gap-1.5 text-md-success-on-dark">
-            <Clock className="w-4 h-4 shrink-0" aria-hidden="true" />
-            Open 24 Hours • Mon–Sun
-          </span>
-          <span className="inline-flex items-center gap-1.5 tabular-nums">
-            <Star className="w-4 h-4 text-md-secondary-on-dark shrink-0" aria-hidden="true" />
-            4.3★ Google • 4.1★ Justdial
-          </span>
+        <div className="flex items-center gap-1.5 text-xs sm:text-sm font-medium text-md-success-on-dark mb-7">
+          <Clock className="w-4 h-4 shrink-0" aria-hidden="true" />
+          Open 24 Hours • Mon–Sun
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
@@ -38,94 +40,82 @@ export function Hero({ onCopy, onOpenLightbox }: HeroProps) {
             </div>
 
             <p className="text-base sm:text-[1.0625rem] leading-relaxed text-md-on-dark-muted max-w-[60ch]">
-              24×7 Chemist &amp; Druggist opposite Uttar Latabari Rural Hospital, Kalchini—supported
-              by our two dedicated branches,{' '}
+              24×7 Chemist &amp; Druggist opposite Uttar Latabari Rural Hospital, with two branches:{' '}
               <strong className="text-md-on-dark font-semibold">Verma Diagnostic Centre</strong> and{' '}
-              <strong className="text-md-on-dark font-semibold">M/s Radhika Homeo Pharmacy</strong>,
-              for complete medicines, specialist consultations, imaging, and pathology under one local
-              network.
+              <strong className="text-md-on-dark font-semibold">M/s Radhika Homeo Pharmacy</strong>.
             </p>
 
             <div className="flex flex-wrap items-center gap-3">
               <a
                 href="#contact"
-                className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full bg-md-primary-on-dark text-md-on-primary-dark hover:bg-md-primary-on-dark-hover text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center justify-center h-11 px-5 rounded-full bg-md-primary-on-dark text-md-on-primary-dark hover:bg-md-primary-on-dark-hover text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
               >
-                <CalendarPlus className="w-4 h-4 shrink-0" aria-hidden="true" />
                 Book Doctor or Lab Test
               </a>
               <a
-                href="tel:+917363099741"
+                href={`tel:+91${MAIN_PHONE}`}
                 className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full bg-md-surface-dark-2 border border-md-outline-dark text-md-on-dark hover:bg-md-surface-dark-3 text-sm font-semibold transition-colors whitespace-nowrap shrink-0 tabular-nums"
               >
                 <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
-                Call 73630 99741
+                Call {CALL_LABEL}
               </a>
-              <button
-                type="button"
-                onClick={() => onCopy('7363099741', 'Phone number 73630 99741 copied')}
-                className="inline-flex items-center justify-center gap-2 h-11 px-4 rounded-full border border-md-outline-dark text-md-on-dark-muted hover:text-md-on-dark hover:bg-md-surface-dark-2 text-sm font-medium transition-colors whitespace-nowrap shrink-0"
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full border border-md-outline-dark text-md-on-dark hover:bg-md-surface-dark-2 text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
               >
-                <Copy className="w-4 h-4 shrink-0" aria-hidden="true" />
-                Copy Number
-              </button>
+                <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                WhatsApp
+              </a>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-5 border-t border-md-outline-dark">
-              <div>
-                <span className="block text-xs font-medium text-md-on-dark-muted mb-0.5">
-                  Main Pharmacy
-                </span>
-                <span className="block font-display text-sm sm:text-[0.95rem] font-semibold text-md-on-dark">
-                  Opp. Uttar Latabari R.H.
-                </span>
-              </div>
-              <div>
-                <span className="block text-xs font-medium text-md-on-dark-muted mb-0.5">
-                  Visiting Doctors
-                </span>
-                <span className="block font-display text-sm sm:text-[0.95rem] font-semibold text-md-on-dark tabular-nums">
-                  14 Specialists on Panel
-                </span>
-              </div>
-              <div>
-                <span className="block text-xs font-medium text-md-on-dark-muted mb-0.5">
-                  Lab &amp; Home Collection
-                </span>
-                <span className="block font-display text-sm sm:text-[0.95rem] font-semibold text-md-on-dark tabular-nums">
-                  97350 35830
-                </span>
-              </div>
+            <div className="pt-5 border-t border-md-outline-dark">
+              <h2 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-md-on-dark-muted mb-2.5">
+                <CalendarCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
+                Visiting doctors today ({today})
+              </h2>
+              {todaysDoctors.length > 0 ? (
+                <ul className="flex flex-col gap-1.5 text-sm">
+                  {todaysDoctors.map((doc) => (
+                    <li key={doc.id} className="text-md-on-dark-muted">
+                      <span className="font-semibold text-md-on-dark">{doc.name}</span> —{' '}
+                      {doc.specialty} • {doc.schedule}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="text-sm text-md-on-dark-muted">
+                  No fixed-day doctors today.{' '}
+                  <a
+                    href="#doctors"
+                    className="font-semibold text-md-on-dark underline underline-offset-2"
+                  >
+                    See the full schedule
+                  </a>{' '}
+                  or call to confirm.
+                </p>
+              )}
             </div>
           </div>
 
           <div className="lg:col-span-5">
             <div className="rounded-[24px] overflow-hidden border border-md-outline-dark bg-md-surface-dark-2 shadow-m3-lg">
-              <button
-                type="button"
-                onClick={(e) =>
-                  onOpenLightbox(
-                    PHOTOS.gayatri,
-                    'M/s Gayatri Medical Store (Main Shop) — P.O. Kalchini, Dist. Alipurduar',
-                    e.currentTarget
-                  )
-                }
-                aria-label="Inspect full storefront photo of M/s Gayatri Medical Store"
-                className="relative block w-full aspect-[4/3] overflow-hidden group cursor-pointer bg-md-surface-dark-3"
-              >
+              <div className="relative block w-full aspect-[4/3] overflow-hidden bg-md-surface-dark-3">
                 <SafeImage
-                  src={PHOTOS.gayatri}
+                  src={shop.photo}
                   alt="Storefront of M/s Gayatri Medical Store, Chemist and Druggist in Kalchini, Alipurduar"
-                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                  loading="eager"
+                  fetchPriority="high"
+                  width={shop.photoSize.width}
+                  height={shop.photoSize.height}
+                  className="w-full h-full object-cover"
                 />
-                <span className="absolute top-3 right-3 inline-flex items-center justify-center w-9 h-9 rounded-full bg-md-surface-dark/80 text-md-on-dark border border-md-outline-dark/80 opacity-90 group-hover:opacity-100 transition-opacity">
-                  <ZoomIn className="w-4 h-4" aria-hidden="true" />
-                </span>
-              </button>
+              </div>
               <div className="p-4 flex items-center justify-between gap-3 bg-md-surface-dark-2">
                 <div className="min-w-0">
                   <strong className="block text-sm font-semibold text-md-on-dark truncate">
-                    M/s Gayatri Medical Store (Main Shop)
+                    {shop.name} (Main Shop)
                   </strong>
                   <span className="block text-xs text-md-on-dark-muted truncate">
                     P.O. Kalchini, Alipurduar • Paytm &amp; UPI
@@ -135,7 +125,7 @@ export function Hero({ onCopy, onOpenLightbox }: HeroProps) {
                   href="#branches"
                   className="inline-flex items-center justify-center h-9 px-3.5 rounded-full bg-md-surface-dark-3 border border-md-outline-dark text-xs font-semibold text-md-on-dark hover:bg-md-primary-on-dark hover:text-md-on-primary-dark hover:border-transparent transition-colors whitespace-nowrap shrink-0"
                 >
-                  3 Locations
+                  View locations
                 </a>
               </div>
             </div>
