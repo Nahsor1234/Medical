@@ -126,7 +126,11 @@ export function BranchesSection({
               <SafeImage
                 src={current.photo}
                 alt={current.photoAlt}
-                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                className={`w-full h-full transition-transform duration-300 ${
+                  current.id === 'verma'
+                    ? 'object-contain'
+                    : 'object-cover group-hover:scale-[1.03]'
+                }`}
               />
               <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-md-surface-dark/85 text-md-on-dark border border-md-outline-dark text-xs font-medium">
                 <ZoomIn className="w-3.5 h-3.5" aria-hidden="true" />

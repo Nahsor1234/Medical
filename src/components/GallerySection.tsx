@@ -52,12 +52,20 @@ export function GallerySection({ onOpenLightbox }: GallerySectionProps) {
               onClick={(e) => onOpenLightbox(item.src, item.lightboxTitle, e.currentTarget)}
               className="group text-left rounded-2xl overflow-hidden bg-md-surface-high border border-md-outline hover:border-md-primary/60 hover:shadow-m3-sm transition-all flex flex-col cursor-pointer"
             >
-              <div className="relative w-full aspect-[4/3] overflow-hidden bg-md-surface-dark-2">
+              <div
+                className={`relative w-full overflow-hidden bg-md-surface-dark-2 ${
+                  item.id === 'verma' ? 'aspect-[3/4] sm:aspect-[4/3]' : 'aspect-[4/3]'
+                }`}
+              >
                 <SafeImage
                   src={item.src}
                   alt={item.alt}
                   loading="lazy"
-                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+                  className={`w-full h-full transition-transform duration-300 ${
+                    item.id === 'verma'
+                      ? 'object-contain'
+                      : 'object-cover group-hover:scale-[1.04]'
+                  }`}
                 />
                 <span className="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-md-surface-dark/80 border border-md-outline-dark text-md-on-dark grid place-items-center opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity">
                   <ZoomIn className="w-4 h-4" aria-hidden="true" />
