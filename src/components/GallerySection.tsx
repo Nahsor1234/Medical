@@ -46,20 +46,12 @@ export function GallerySection() {
               key={item.id}
               className="text-left rounded-2xl overflow-hidden bg-md-surface-high border-[1.5px] border-md-outline flex flex-col"
             >
-              <div
-                className={`relative w-full overflow-hidden ${
-                  item.id === 'verma'
-                    ? 'aspect-[3/1] bg-md-surface-high'
-                    : 'aspect-[4/3] bg-md-surface-dark-2'
-                }`}
-              >
+              <div className="relative w-full bg-md-surface-high">
                 <SafeImage
                   src={item.src}
                   alt={item.alt}
                   loading="lazy"
-                  className={`w-full h-full ${
-                    item.id === 'verma' ? 'object-cover object-center' : 'object-cover'
-                  }`}
+                  className="block w-full h-auto object-contain"
                 />
               </div>
               <div className="p-4 flex flex-col gap-0.5">
