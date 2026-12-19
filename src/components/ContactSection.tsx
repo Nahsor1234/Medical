@@ -1,18 +1,75 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import {
   AlertCircle,
+  CalendarCheck,
+  Check,
   CheckCircle2,
   Copy,
+  FileText,
+  Leaf,
   MapPin,
   MessageSquarePlus,
+  Microscope,
   Phone,
+  Pill,
   Send,
+  Stethoscope,
+  User,
+  X,
 } from 'lucide-react';
-import {
-  BOOKING_BRANCH_OPTIONS,
-  BOOKING_SERVICES,
-  HELPLINES,
-} from '../data/storeData';
+import { BOOKING_SERVICES, HELPLINES } from '../data/storeData';
+
+const SERVICE_META: Record<
+  string,
+  {
+    shortLabel: string;
+    branchShort: string;
+    defaultLocation: string;
+    detailsLabel: string;
+    placeholder: string;
+    icon: typeof Stethoscope;
+  }
+> = {
+  'Doctor Consultation': {
+    shortLabel: 'Doctor Consultation',
+    branchShort: 'OPD Slot • All Branches',
+    defaultLocation: 'Assigned based on selected doctor (Gayatri / Verma / Radhika)',
+    detailsLabel: 'Doctor Name or Specialty',
+    placeholder: 'e.g. Dr. Mrinmoy Bairagi (Tuesday 4 PM) or Child Specialist...',
+    icon: Stethoscope,
+  },
+  'Lab Test / Home Sample Collection': {
+    shortLabel: 'Lab Test / Home Collection',
+    branchShort: 'Verma Diagnostic',
+    defaultLocation: 'Verma Diagnostic Centre (Branch)',
+    detailsLabel: 'Tests or Scan Details',
+    placeholder: 'e.g. Ultrasound (USG), Digital X-Ray, or blood test home collection...',
+    icon: Microscope,
+  },
+  'Medicine Availability Check': {
+    shortLabel: 'Medicine Check',
+    branchShort: 'Gayatri 24×7 Main',
+    defaultLocation: 'M/s Gayatri Medical Store (Main Shop)',
+    detailsLabel: 'Medicine Name or Details',
+    placeholder: 'e.g. Medicine name, strength, or quantity needed...',
+    icon: Pill,
+  },
+  'Homoeopathy Enquiry': {
+    shortLabel: 'Homoeopathy',
+    branchShort: 'Radhika Homeo',
+    defaultLocation: 'M/s Radhika Homeo Pharmacy (Branch)',
+    detailsLabel: 'Remedy or Consultation Details',
+    placeholder: 'e.g. Remedy name, potency, or Dr. Soumita Kundu consultation...',
+    icon: Leaf,
+  },
+};
+
+function resolveLocation(service: string, doctorBranch: string): string {
+  if (service === 'Doctor Consultation') {
+    return doctorBranch || SERVICE_META[service].defaultLocation;
+  }
+  return SERVICE_META[service]?.defaultLocation ?? 'M/s Gayatri Medical Store (Main Shop)';
+}
 
 export interface BookingPrefill {
   id: number;
@@ -43,8 +100,9 @@ export function ContactSection({ prefill, onCopy, onNotify }: ContactSectionProp
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [service, setService] = useState<string>(BOOKING_SERVICES[0].value);
-  const [branch, setBranch] = useState<string>(BOOKING_BRANCH_OPTIONS[0]);
+  const [doctorBranch, setDoctorBranch] = useState('');
   const [details, setDetails] = useState('');
+  const [prefillBanner, setPrefillBanner] = useState('');
 
   const [nameError, setNameError] = useState(false);
   const [phoneError, setPhoneError] = useState(false);
@@ -57,13 +115,17 @@ export function ContactSection({ prefill, onCopy, onNotify }: ContactSectionProp
   useEffect(() => {
     if (!prefill) return;
     setService(prefill.service);
-    setBranch(prefill.branch);
+    setDoctorBranch(prefill.service === 'Doctor Consultation' ? prefill.branch : '');
     setDetails(prefill.details);
+    setPrefillBanner(prefill.details);
     const timer = window.setTimeout(() => {
       nameRef.current?.focus({ preventScroll: true });
     }, 350);
     return () => window.clearTimeout(timer);
   }, [prefill]);
+
+  const activeMeta = SERVICE_META[service] ?? SERVICE_META['Doctor Consultation'];
+  const resolvedLocation = resolveLocation(service, doctorBranch);
 
   function validateName(val: string) {
     const ok = val.trim().length >= 2;
@@ -75,6 +137,16 @@ export function ContactSection({ prefill, onCopy, onNotify }: ContactSectionProp
     const ok = isValidIndianMobile(val);
     setPhoneError(!ok);
     return ok;
+  }
+
+  function handleSelectService(nextService: string) {
+    setService(nextService);
+    if (nextService !== 'Doctor Consultation') {
+      setDoctorBranch('');
+    }
+    if (prefillBanner && prefill?.service !== nextService) {
+      setPrefillBanner('');
+    }
   }
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -96,7 +168,7 @@ export function ContactSection({ prefill, onCopy, onNotify }: ContactSectionProp
       `Name: ${name.trim()}`,
       `Mobile: ${phone.trim()}`,
       `Service: ${service}`,
-      `Location: ${branch}`,
+      `Location: ${resolvedLocation}`,
       `Details: ${details.trim() || 'General enquiry'}`,
     ].join('\n');
 
@@ -133,160 +205,280 @@ export function ContactSection({ prefill, onCopy, onNotify }: ContactSectionProp
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-          {/* 1-Column Accessible Form */}
-          <div className="lg:col-span-7 rounded-3xl bg-md-surface-high border-[1.5px] border-md-outline p-6 sm:p-8 shadow-m3-sm">
-            <form onSubmit={handleSubmit} className="flex flex-col gap-5" noValidate>
-              <div className="flex flex-col gap-1.5">
-                <label
-                  htmlFor="patientName"
-                  className="text-sm font-semibold text-md-on-surface"
+          {/* Redesigned High-Contrast Booking Form */}
+          <div className="lg:col-span-7 rounded-3xl bg-md-surface-high border-[1.5px] border-md-outline p-5 sm:p-7 shadow-m3-sm">
+            {prefillBanner && (
+              <div className="mb-5 p-3.5 rounded-2xl bg-md-primary-container border-[1.5px] border-md-primary/25 flex items-start gap-3">
+                <span
+                  className="w-9 h-9 rounded-xl bg-md-primary text-md-primary-on-dark grid place-items-center shrink-0 mt-0.5"
+                  aria-hidden="true"
                 >
-                  Patient or Caller Name
-                </label>
-                <input
-                  ref={nameRef}
-                  type="text"
-                  id="patientName"
-                  name="patientName"
-                  autoComplete="name"
-                  placeholder="e.g. Rajesh Barman"
-                  value={name}
-                  onChange={(e) => {
-                    setName(e.target.value);
-                    if (nameError) validateName(e.target.value);
-                  }}
-                  onBlur={() => validateName(name)}
-                  aria-invalid={nameError}
-                  aria-describedby={nameError ? 'name-error' : undefined}
-                  required
-                  className={`w-full h-11 px-4 rounded-xl bg-md-surface border text-sm text-md-on-surface placeholder:text-md-on-surface-muted/70 focus:outline-none transition-colors ${
-                    nameError
-                      ? 'border-md-error bg-md-error-bg/25'
-                      : 'border-md-outline focus:border-md-primary'
-                  }`}
-                />
-                {nameError && (
-                  <span
-                    id="name-error"
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-md-error"
-                  >
-                    <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    Please enter your name.
-                  </span>
-                )}
-              </div>
-
-              <div className="flex flex-col gap-1.5">
-                <label
-                  htmlFor="patientPhone"
-                  className="text-sm font-semibold text-md-on-surface"
-                >
-                  Mobile Number
-                </label>
-                <input
-                  ref={phoneRef}
-                  type="tel"
-                  id="patientPhone"
-                  name="patientPhone"
-                  autoComplete="tel"
-                  inputMode="numeric"
-                  placeholder="10-digit mobile number"
-                  value={phone}
-                  onChange={(e) => {
-                    setPhone(e.target.value);
-                    if (phoneError) validatePhone(e.target.value);
-                  }}
-                  onBlur={() => validatePhone(phone)}
-                  aria-invalid={phoneError}
-                  aria-describedby={phoneError ? 'phone-error phone-help' : 'phone-help'}
-                  required
-                  className={`w-full h-11 px-4 rounded-xl bg-md-surface border text-sm text-md-on-surface placeholder:text-md-on-surface-muted/70 focus:outline-none transition-colors tabular-nums ${
-                    phoneError
-                      ? 'border-md-error bg-md-error-bg/25'
-                      : 'border-md-outline focus:border-md-primary'
-                  }`}
-                />
-                <span id="phone-help" className="text-xs text-md-on-surface-muted">
-                  Used only so our counter can confirm your timing or medicine availability.
+                  <CalendarCheck className="w-4 h-4" />
                 </span>
-                {phoneError && (
-                  <span
-                    id="phone-error"
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-md-error"
-                  >
-                    <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    Enter a valid 10-digit Indian mobile number.
+                <div className="min-w-0 flex-1">
+                  <span className="block text-[0.68rem] font-extrabold uppercase tracking-wider text-md-secondary mb-0.5">
+                    Selected Request
                   </span>
-                )}
+                  <p className="text-sm font-bold text-md-primary leading-snug">
+                    {prefillBanner}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPrefillBanner('');
+                    setDoctorBranch('');
+                    setDetails('');
+                  }}
+                  aria-label="Clear selected request"
+                  className="w-8 h-8 rounded-full bg-white text-md-primary border border-md-primary/20 hover:bg-md-surface inline-flex items-center justify-center shrink-0 cursor-pointer transition-colors"
+                >
+                  <X className="w-4 h-4" aria-hidden="true" />
+                </button>
+              </div>
+            )}
+
+            <form onSubmit={handleSubmit} className="flex flex-col gap-6" noValidate>
+              {/* Step 1: Your Details */}
+              <div className="flex flex-col gap-4">
+                <div className="flex items-center gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    className="w-6 h-6 rounded-full bg-md-primary text-md-primary-on-dark text-xs font-extrabold grid place-items-center shrink-0"
+                  >
+                    1
+                  </span>
+                  <h3 className="font-display text-[0.95rem] font-bold text-md-primary">
+                    Your Details
+                  </h3>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="flex flex-col gap-1.5">
+                    <label
+                      htmlFor="patientName"
+                      className="inline-flex items-center gap-1.5 text-[0.72rem] font-extrabold uppercase tracking-wider text-md-primary"
+                    >
+                      <User className="w-3.5 h-3.5 text-md-secondary shrink-0" aria-hidden="true" />
+                      Patient / Caller Name
+                    </label>
+                    <input
+                      ref={nameRef}
+                      type="text"
+                      id="patientName"
+                      name="patientName"
+                      autoComplete="name"
+                      placeholder="e.g. Rajesh Barman"
+                      value={name}
+                      onChange={(e) => {
+                        setName(e.target.value);
+                        if (nameError) validateName(e.target.value);
+                      }}
+                      onBlur={() => validateName(name)}
+                      aria-invalid={nameError}
+                      aria-describedby={nameError ? 'name-error' : undefined}
+                      required
+                      className={`w-full h-12 px-4 rounded-xl bg-white border-[1.5px] text-base sm:text-[0.95rem] font-medium text-md-primary placeholder:text-md-on-surface-muted/85 placeholder:font-normal focus:outline-none focus:ring-2 transition-colors ${
+                        nameError
+                          ? 'border-md-error bg-md-error-bg/20 focus:ring-md-error/20'
+                          : 'border-md-outline focus:border-md-primary focus:ring-md-primary/15'
+                      }`}
+                    />
+                    {nameError && (
+                      <span
+                        id="name-error"
+                        className="self-start inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-md-error-bg/60 text-xs font-semibold text-md-error"
+                      >
+                        <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        Please enter your name.
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="flex flex-col gap-1.5">
+                    <label
+                      htmlFor="patientPhone"
+                      className="inline-flex items-center gap-1.5 text-[0.72rem] font-extrabold uppercase tracking-wider text-md-primary"
+                    >
+                      <Phone className="w-3.5 h-3.5 text-md-secondary shrink-0" aria-hidden="true" />
+                      Mobile Number
+                    </label>
+                    <input
+                      ref={phoneRef}
+                      type="tel"
+                      id="patientPhone"
+                      name="patientPhone"
+                      autoComplete="tel"
+                      inputMode="numeric"
+                      placeholder="10-digit mobile number"
+                      value={phone}
+                      onChange={(e) => {
+                        setPhone(e.target.value);
+                        if (phoneError) validatePhone(e.target.value);
+                      }}
+                      onBlur={() => validatePhone(phone)}
+                      aria-invalid={phoneError}
+                      aria-describedby={phoneError ? 'phone-error phone-help' : 'phone-help'}
+                      required
+                      className={`w-full h-12 px-4 rounded-xl bg-white border-[1.5px] text-base sm:text-[0.95rem] font-medium text-md-primary placeholder:text-md-on-surface-muted/85 placeholder:font-normal focus:outline-none focus:ring-2 transition-colors tabular-nums ${
+                        phoneError
+                          ? 'border-md-error bg-md-error-bg/20 focus:ring-md-error/20'
+                          : 'border-md-outline focus:border-md-primary focus:ring-md-primary/15'
+                      }`}
+                    />
+                    {phoneError ? (
+                      <span
+                        id="phone-error"
+                        className="self-start inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-md-error-bg/60 text-xs font-semibold text-md-error"
+                      >
+                        <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        Enter a valid 10-digit number.
+                      </span>
+                    ) : (
+                      <span id="phone-help" className="text-[0.72rem] text-md-on-surface-muted">
+                        Used only to confirm your slot or medicine.
+                      </span>
+                    )}
+                  </div>
+                </div>
               </div>
 
-              <div className="flex flex-col gap-1.5">
-                <label
-                  htmlFor="serviceType"
-                  className="text-sm font-semibold text-md-on-surface"
-                >
-                  What do you need?
-                </label>
-                <select
-                  id="serviceType"
-                  name="serviceType"
-                  value={service}
-                  onChange={(e) => setService(e.target.value)}
-                  className="w-full h-11 px-3.5 rounded-xl bg-md-surface border border-md-outline text-sm text-md-on-surface focus:border-md-primary focus:outline-none transition-colors"
-                >
-                  {BOOKING_SERVICES.map((opt) => (
-                    <option key={opt.value} value={opt.value}>
-                      {opt.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
+              {/* Step 2: What You Need (Auto-matched branch, no conflicting table) */}
+              <div className="pt-5 border-t border-md-outline/80 flex flex-col gap-4">
+                <div className="flex items-center gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    className="w-6 h-6 rounded-full bg-md-primary text-md-primary-on-dark text-xs font-extrabold grid place-items-center shrink-0"
+                  >
+                    2
+                  </span>
+                  <h3 className="font-display text-[0.95rem] font-bold text-md-primary">
+                    What Do You Need?
+                  </h3>
+                </div>
 
-              <div className="flex flex-col gap-1.5">
-                <label
-                  htmlFor="bookingBranch"
-                  className="text-sm font-semibold text-md-on-surface"
+                <div
+                  className="grid grid-cols-2 gap-2"
+                  role="radiogroup"
+                  aria-label="Select a service"
                 >
-                  Preferred Location
-                </label>
-                <select
-                  id="bookingBranch"
-                  name="bookingBranch"
-                  value={branch}
-                  onChange={(e) => setBranch(e.target.value)}
-                  className="w-full h-11 px-3.5 rounded-xl bg-md-surface border border-md-outline text-sm text-md-on-surface focus:border-md-primary focus:outline-none transition-colors"
-                >
-                  {BOOKING_BRANCH_OPTIONS.map((opt) => (
-                    <option key={opt} value={opt}>
-                      {opt}
-                    </option>
-                  ))}
-                </select>
-              </div>
+                  {BOOKING_SERVICES.map((opt) => {
+                    const meta = SERVICE_META[opt.value] ?? SERVICE_META['Doctor Consultation'];
+                    const Icon = meta.icon;
+                    const selected = service === opt.value;
+                    return (
+                      <button
+                        key={opt.value}
+                        type="button"
+                        role="radio"
+                        aria-checked={selected}
+                        onClick={() => handleSelectService(opt.value)}
+                        className={`relative text-left p-2.5 sm:px-3 sm:py-2.5 rounded-xl border-[1.5px] flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2.5 transition-colors cursor-pointer ${
+                          selected
+                            ? 'bg-md-primary-container border-md-primary text-md-primary shadow-m3-sm'
+                            : 'bg-white border-md-outline text-md-primary hover:border-md-primary/55 hover:bg-md-surface'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between w-full sm:w-auto shrink-0">
+                          <span
+                            aria-hidden="true"
+                            className={`w-8 h-8 rounded-lg grid place-items-center shrink-0 transition-colors ${
+                              selected
+                                ? 'bg-md-primary-on-dark text-md-primary border border-md-primary/20'
+                                : 'bg-md-surface text-md-secondary border border-md-outline/60'
+                            }`}
+                          >
+                            <Icon className="w-4 h-4" />
+                          </span>
+                          <span
+                            aria-hidden="true"
+                            className={`sm:hidden w-4 h-4 rounded-full grid place-items-center border-[1.5px] ${
+                              selected
+                                ? 'bg-md-primary border-md-primary text-md-primary-on-dark'
+                                : 'border-md-outline bg-transparent'
+                            }`}
+                          >
+                            {selected && <Check className="w-2.5 h-2.5 stroke-[3.25]" />}
+                          </span>
+                        </div>
+                        <span className="min-w-0 flex-1 sm:pr-5">
+                          <span className="block font-display text-[0.79rem] sm:text-[0.84rem] font-bold leading-tight text-md-primary">
+                            {meta.shortLabel}
+                          </span>
+                          <span
+                            className={`block text-[0.68rem] sm:text-[0.7rem] font-semibold mt-0.5 leading-tight ${
+                              selected ? 'text-md-secondary' : 'text-md-on-surface-muted'
+                            }`}
+                          >
+                            {meta.branchShort}
+                          </span>
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className={`hidden sm:grid w-4 h-4 rounded-full place-items-center absolute right-2.5 top-1/2 -translate-y-1/2 border-[1.5px] ${
+                            selected
+                              ? 'bg-md-primary border-md-primary text-md-primary-on-dark'
+                              : 'border-md-outline bg-transparent'
+                          }`}
+                        >
+                          {selected && <Check className="w-2.5 h-2.5 stroke-[3.25]" />}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
 
-              <div className="flex flex-col gap-1.5">
-                <label
-                  htmlFor="bookingDetails"
-                  className="text-sm font-semibold text-md-on-surface"
-                >
-                  Doctor Name, Lab Tests, or Medicine Details (optional)
-                </label>
-                <textarea
-                  id="bookingDetails"
-                  name="bookingDetails"
-                  rows={3}
-                  placeholder="e.g. Dr. Mrinmoy Bairagi (Tuesday 4 PM), or Ultrasound + Blood test home collection..."
-                  value={details}
-                  onChange={(e) => setDetails(e.target.value)}
-                  className="w-full p-3.5 rounded-xl bg-md-surface border border-md-outline text-sm text-md-on-surface placeholder:text-md-on-surface-muted/70 focus:border-md-primary focus:outline-none transition-colors resize-y min-h-[96px]"
-                />
+                {/* Read-only Auto-Matched Location Pill */}
+                <div className="rounded-2xl bg-md-surface border-[1.5px] border-md-outline/80 px-3.5 py-2.5 flex items-center gap-2.5">
+                  <MapPin
+                    className="w-4 h-4 text-md-secondary shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span className="text-xs sm:text-[0.82rem] text-md-on-surface-muted leading-snug">
+                    Location:{' '}
+                    <strong className="font-bold text-md-primary">{resolvedLocation}</strong>
+                  </span>
+                </div>
+
+                {/* Context-aware Optional Notes */}
+                <div className="flex flex-col gap-1.5 pt-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <label
+                      htmlFor="bookingDetails"
+                      className="inline-flex items-center gap-1.5 text-[0.72rem] font-extrabold uppercase tracking-wider text-md-primary"
+                    >
+                      <FileText
+                        className="w-3.5 h-3.5 text-md-secondary shrink-0"
+                        aria-hidden="true"
+                      />
+                      {activeMeta.detailsLabel}
+                    </label>
+                    <span className="text-[0.68rem] font-semibold uppercase tracking-wide text-md-on-surface-muted bg-md-surface-dim px-2 py-0.5 rounded-full shrink-0">
+                      Optional
+                    </span>
+                  </div>
+                  <textarea
+                    id="bookingDetails"
+                    name="bookingDetails"
+                    rows={3}
+                    placeholder={activeMeta.placeholder}
+                    value={details}
+                    onChange={(e) => {
+                      setDetails(e.target.value);
+                      if (prefillBanner && e.target.value !== prefillBanner) {
+                        setPrefillBanner('');
+                      }
+                    }}
+                    className="w-full p-3.5 rounded-xl bg-white border-[1.5px] border-md-outline text-base sm:text-[0.95rem] font-medium text-md-primary placeholder:text-md-on-surface-muted/85 placeholder:font-normal focus:border-md-primary focus:ring-2 focus:ring-md-primary/15 focus:outline-none transition-colors resize-y min-h-[88px]"
+                  />
+                </div>
               </div>
 
               <button
                 type="submit"
-                className="w-full h-12 rounded-full bg-md-primary text-md-on-primary hover:bg-md-primary-hover text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                className="w-full h-12 sm:h-[52px] rounded-full bg-md-primary text-md-primary-on-dark hover:bg-md-primary-hover text-[0.95rem] font-extrabold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-m3-sm"
               >
-                <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <CheckCircle2 className="w-4.5 h-4.5 shrink-0" aria-hidden="true" />
                 Prepare Booking Summary
               </button>
             </form>
@@ -307,7 +499,7 @@ export function ContactSection({ prefill, onCopy, onNotify }: ContactSectionProp
                     exact slot:
                   </p>
                 </div>
-                <pre className="p-3.5 rounded-xl bg-md-surface-high border border-md-outline text-xs sm:text-[0.82rem] leading-relaxed whitespace-pre-wrap font-body text-md-on-surface tabular-nums">
+                <pre className="p-3.5 rounded-xl bg-white border border-md-outline text-xs sm:text-[0.82rem] leading-relaxed whitespace-pre-wrap font-body text-md-primary tabular-nums">
                   {summaryText}
                 </pre>
                 <div className="flex flex-wrap gap-2.5">
@@ -315,7 +507,7 @@ export function ContactSection({ prefill, onCopy, onNotify }: ContactSectionProp
                     href={whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-full bg-md-primary text-md-on-primary hover:bg-md-primary-hover text-xs font-semibold transition-colors whitespace-nowrap"
+                    className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-full bg-md-primary text-md-primary-on-dark hover:bg-md-primary-hover text-xs font-bold transition-colors whitespace-nowrap"
                   >
                     <Send className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     Send on WhatsApp
@@ -323,7 +515,7 @@ export function ContactSection({ prefill, onCopy, onNotify }: ContactSectionProp
                   <button
                     type="button"
                     onClick={() => onCopy(summaryText, 'Booking summary copied')}
-                    className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-full border border-md-outline bg-md-surface-high text-md-on-surface hover:bg-md-surface-dim text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-full border-[1.5px] border-md-outline bg-white text-md-primary hover:bg-md-surface text-xs font-bold transition-colors whitespace-nowrap cursor-pointer"
                   >
                     <Copy className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     Copy Summary
