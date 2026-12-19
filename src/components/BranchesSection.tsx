@@ -105,7 +105,7 @@ export function BranchesSection({
           id="branchSpotlight"
           role="tabpanel"
           aria-labelledby={`tab-${current.id}`}
-          className={`rounded-[28px] bg-md-surface-high border border-md-outline shadow-m3-sm overflow-hidden ${
+          className={`rounded-[28px] bg-md-surface-high border-[1.5px] border-md-outline shadow-m3-sm overflow-hidden ${
             current.id === 'verma' ? 'flex flex-col' : 'grid grid-cols-1 lg:grid-cols-12'
           }`}
         >

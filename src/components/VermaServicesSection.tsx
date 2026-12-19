@@ -89,7 +89,7 @@ export function VermaServicesSection({
           {VERMA_SERVICES.map((service) => (
             <article
               key={service.id}
-              className="rounded-2xl overflow-hidden bg-md-surface-high border border-md-outline transition-colors flex flex-col"
+              className="rounded-2xl overflow-hidden bg-md-surface-high border-[1.5px] border-md-outline transition-colors flex flex-col"
             >
               <div className="relative block w-full aspect-[16/10] overflow-hidden bg-md-surface-dim">
                 <SafeImage

@@ -134,7 +134,7 @@ export function ContactSection({ prefill, onCopy, onNotify }: ContactSectionProp
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           {/* 1-Column Accessible Form */}
-          <div className="lg:col-span-7 rounded-3xl bg-md-surface-high border border-md-outline p-6 sm:p-8 shadow-m3-sm">
+          <div className="lg:col-span-7 rounded-3xl bg-md-surface-high border-[1.5px] border-md-outline p-6 sm:p-8 shadow-m3-sm">
             <form onSubmit={handleSubmit} className="flex flex-col gap-5" noValidate>
               <div className="flex flex-col gap-1.5">
                 <label
@@ -296,7 +296,7 @@ export function ContactSection({ prefill, onCopy, onNotify }: ContactSectionProp
                 ref={confirmRef}
                 role="status"
                 aria-live="polite"
-                className="mt-6 p-5 rounded-2xl bg-md-success-bg/60 border border-md-success/40 text-md-on-surface flex flex-col gap-3"
+                className="mt-6 p-5 rounded-2xl bg-md-success-bg/60 border-[1.5px] border-md-success/40 text-md-on-surface flex flex-col gap-3"
               >
                 <div>
                   <h3 className="font-display text-base font-bold text-md-on-surface">
@@ -335,14 +335,14 @@ export function ContactSection({ prefill, onCopy, onNotify }: ContactSectionProp
 
           {/* Direct Helplines & Location Cards */}
           <div className="lg:col-span-5 flex flex-col gap-5">
-            <div className="rounded-3xl bg-md-surface-high border border-md-outline p-6 shadow-m3-sm flex flex-col gap-4">
+            <div className="rounded-3xl bg-md-surface-high border-[1.5px] border-md-outline p-6 shadow-m3-sm flex flex-col gap-4">
               <h3 className="font-display text-lg font-bold text-md-on-surface">
                 Direct Helplines
               </h3>
               {HELPLINES.map((line) => (
                 <div
                   key={line.id}
-                  className="p-4 rounded-2xl bg-md-surface border border-md-outline flex items-center justify-between gap-3"
+                  className="p-4 rounded-2xl bg-md-surface border-[1.5px] border-md-outline flex items-center justify-between gap-3"
                 >
                   <div className="min-w-0">
                     <strong className="block font-display text-base font-bold text-md-on-surface tabular-nums">
@@ -377,7 +377,7 @@ export function ContactSection({ prefill, onCopy, onNotify }: ContactSectionProp
               ))}
             </div>
 
-            <div className="rounded-3xl bg-md-surface-high border border-md-outline p-6 shadow-m3-sm flex flex-col gap-3.5">
+            <div className="rounded-3xl bg-md-surface-high border-[1.5px] border-md-outline p-6 shadow-m3-sm flex flex-col gap-3.5">
               <h3 className="font-display text-lg font-bold text-md-on-surface">
                 Location &amp; Landmark
               </h3>

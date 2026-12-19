@@ -102,7 +102,7 @@ export function Hero({ onCopy }: HeroProps) {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="rounded-[24px] overflow-hidden border border-md-outline bg-md-surface-high shadow-m3-md">
+            <div className="rounded-[24px] overflow-hidden border-[1.5px] border-md-outline bg-md-surface-high shadow-m3-md">
               <div className="relative block w-full aspect-[4/3] overflow-hidden bg-md-surface-dim">
                 <SafeImage
                   src={PHOTOS.gayatri}

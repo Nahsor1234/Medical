@@ -44,7 +44,7 @@ export function GallerySection() {
           {GALLERY_ITEMS.map((item) => (
             <article
               key={item.id}
-              className="text-left rounded-2xl overflow-hidden bg-md-surface-high border border-md-outline flex flex-col"
+              className="text-left rounded-2xl overflow-hidden bg-md-surface-high border-[1.5px] border-md-outline flex flex-col"
             >
               <div
                 className={`relative w-full overflow-hidden ${
@@ -78,7 +78,7 @@ export function GallerySection() {
           {TRUST_ITEMS.map(({ id, icon: Icon, title, desc }) => (
             <div
               key={id}
-              className="p-5 rounded-3xl bg-md-surface-high border border-md-outline flex items-start gap-3.5"
+              className="p-5 rounded-3xl bg-md-surface-high border-[1.5px] border-md-outline flex items-start gap-3.5"
             >
               <span
                 className="w-10 h-10 rounded-xl bg-md-primary-container text-md-on-primary-container grid place-items-center shrink-0"

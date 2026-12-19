@@ -60,7 +60,7 @@ export function DoctorsSection({ onRequestDoctorSlot }: DoctorsSectionProps) {
         </div>
 
         {/* Search & Day Filter Card */}
-        <div className="p-5 sm:p-6 rounded-3xl bg-md-surface-high border border-md-outline shadow-m3-sm mb-3 flex flex-col gap-4">
+        <div className="p-5 sm:p-6 rounded-3xl bg-md-surface-high border-[1.5px] border-md-outline shadow-m3-sm mb-3 flex flex-col gap-4">
           <div className="flex flex-col gap-1.5">
             <label
               htmlFor="doctorSearch"
@@ -115,7 +115,7 @@ export function DoctorsSection({ onRequestDoctorSlot }: DoctorsSectionProps) {
 
         {/* Dedicated Branch Filter Pill Card */}
         <div
-          className="p-4 sm:p-5 rounded-3xl bg-md-surface-high border border-md-outline shadow-m3-sm mb-6 flex flex-col gap-3"
+          className="p-4 sm:p-5 rounded-3xl bg-md-surface-high border-[1.5px] border-md-outline shadow-m3-sm mb-6 flex flex-col gap-3"
           role="group"
           aria-label="Filter doctors by branch"
         >
@@ -183,7 +183,7 @@ export function DoctorsSection({ onRequestDoctorSlot }: DoctorsSectionProps) {
 
         {/* Compact Doctor Directory */}
         {filteredDoctors.length === 0 ? (
-          <div className="rounded-2xl bg-md-surface-high border border-dashed border-md-outline py-10 px-6 text-center flex flex-col items-center gap-2.5">
+          <div className="rounded-2xl bg-md-surface-high border-[1.5px] border-dashed border-md-outline py-10 px-6 text-center flex flex-col items-center gap-2.5">
             <SearchX className="w-8 h-8 text-md-on-surface-muted opacity-80" aria-hidden="true" />
             <h3 className="font-display text-base font-bold text-md-on-surface">
               No matching doctors found
@@ -205,7 +205,7 @@ export function DoctorsSection({ onRequestDoctorSlot }: DoctorsSectionProps) {
             {filteredDoctors.map((doc) => (
               <article
                 key={doc.id}
-                className="rounded-xl bg-md-surface-high border border-md-outline px-3.5 py-3 flex items-center justify-between gap-3 hover:border-md-primary/60 transition-colors"
+                className="rounded-xl bg-md-surface-high border-[1.5px] border-md-outline px-3.5 py-3 flex items-center justify-between gap-3 hover:border-md-primary/60 transition-colors"
               >
                 <div className="min-w-0 flex-1 flex flex-col gap-0.5">
                   <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
