@@ -1,7 +1,5 @@
 import { useMemo, useState } from 'react';
 import {
-  CalendarClock,
-  CalendarPlus,
   RotateCcw,
   Search,
   SearchX,
@@ -203,57 +201,23 @@ export function DoctorsSection({ onRequestDoctorSlot }: DoctorsSectionProps) {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
             {filteredDoctors.map((doc) => (
-              <article
+              <button
                 key={doc.id}
-                className="rounded-xl bg-md-surface-high border-[1.5px] border-md-outline px-3.5 py-3 flex items-center justify-between gap-3 hover:border-md-primary/60 transition-colors"
+                type="button"
+                onClick={() => onRequestDoctorSlot(doc)}
+                aria-label={`${doc.name}, ${doc.specialty} at ${doc.branchLabel}`}
+                className="w-full text-left rounded-xl bg-md-surface-high border-[1.5px] border-md-outline px-4 py-3.5 flex flex-col gap-1 hover:border-md-primary hover:bg-md-primary-container/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-md-primary transition-colors cursor-pointer"
               >
-                <div className="min-w-0 flex-1 flex flex-col gap-0.5">
-                  <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                    <h3 className="font-display text-[0.94rem] font-bold text-md-on-surface leading-snug">
-                      {doc.name}
-                    </h3>
-                    <span className="text-xs font-semibold text-md-primary leading-snug">
-                      {doc.specialty}
-                    </span>
-                  </div>
-
-                  <p className="text-[0.76rem] leading-snug text-md-on-surface-muted">
-                    {doc.qual}
-                    {doc.reg ? (
-                      <span className="font-medium text-md-on-surface/80 tabular-nums">
-                        {' '}
-                        • {doc.reg}
-                      </span>
-                    ) : null}
-                  </p>
-
-                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 pt-0.5 text-[0.75rem]">
-                    <span
-                      className={`inline-flex items-center gap-1 font-semibold tabular-nums ${
-                        doc.branch === 'verma'
-                          ? 'text-md-secondary'
-                          : doc.branch === 'gayatri'
-                            ? 'text-md-primary'
-                            : 'text-md-on-surface'
-                      }`}
-                    >
-                      <CalendarClock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                      {doc.schedule}
-                    </span>
-                    <span className="text-md-on-surface-muted">• {doc.branchLabel}</span>
-                  </div>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => onRequestDoctorSlot(doc)}
-                  aria-label={`Request slot with ${doc.name}`}
-                  className="shrink-0 h-9 px-3 rounded-full bg-md-primary-container text-md-on-primary-container hover:bg-md-primary hover:text-md-on-primary text-xs font-semibold inline-flex items-center justify-center gap-1 transition-colors whitespace-nowrap cursor-pointer"
-                >
-                  <CalendarPlus className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>Slot</span>
-                </button>
-              </article>
+                <h3 className="font-display text-[0.98rem] font-bold text-md-on-surface leading-snug">
+                  {doc.name}
+                </h3>
+                <p className="text-sm font-semibold text-md-primary leading-snug">
+                  {doc.specialty}
+                </p>
+                <p className="text-xs font-medium text-md-on-surface-muted leading-snug">
+                  {doc.branchLabel}
+                </p>
+              </button>
             ))}
           </div>
         )}
