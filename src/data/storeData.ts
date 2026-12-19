@@ -55,10 +55,9 @@ export interface Helpline {
 }
 
 export const PHOTOS = {
-  gayatri: '/images/Img-1.png',
-  verma: '/images/Img-3.png',
-  radhika: '/images/Img-2.png',
-  lab: '/images/Img-4.png',
+  gayatri: '/images/gayatri.webp',
+  verma: '/images/verma.webp',
+  radhika: '/images/radhika.webp',
 } as const;
 
 export const BRANCH_ORDER: BranchId[] = ['gayatri', 'verma', 'radhika'];
@@ -375,14 +374,6 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'M/s Radhika Homeo Pharmacy',
     caption: 'Branch • Homoeopathic Remedies & Care',
     lightboxTitle: 'M/s Radhika Homeo Pharmacy (Branch) — Near R.H. Hospital, Kalchini',
-  },
-  {
-    id: 'lab',
-    src: PHOTOS.lab,
-    alt: 'Clinical pathology laboratory board with test departments',
-    title: 'Clinical Pathology Lab',
-    caption: 'Branch • Home Sample Collection',
-    lightboxTitle: 'Clinical Pathology Laboratory — Home Sample Collection: 7363099741 / 9735035830',
   },
 ];
 

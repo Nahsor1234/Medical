@@ -103,11 +103,11 @@ export function Hero({ onCopy }: HeroProps) {
 
           <div className="lg:col-span-5">
             <div className="rounded-[24px] overflow-hidden border-[1.5px] border-md-outline bg-md-surface-high shadow-m3-md">
-              <div className="relative block w-full aspect-[4/3] overflow-hidden bg-md-surface-dim">
+              <div className="relative block w-full overflow-hidden bg-md-surface-dim">
                 <SafeImage
                   src={PHOTOS.gayatri}
                   alt="Storefront of M/s Gayatri Medical Store, Chemist and Druggist in Kalchini, Alipurduar"
-                  className="w-full h-full object-cover"
+                  className="block w-full h-auto"
                 />
               </div>
               <div className="p-4 flex items-center justify-between gap-3 bg-md-surface-high border-t border-md-outline">
