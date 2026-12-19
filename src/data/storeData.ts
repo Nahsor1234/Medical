@@ -57,7 +57,7 @@ export interface Helpline {
 export const PHOTOS = {
   gayatri: '/images/Img-1.png',
   verma: '/images/Img-3.png',
-  radhika: '/images/radhika.jpg',
+  radhika: '/images/Img-2.png',
   lab: '/images/Img-4.png',
 } as const;
 
