@@ -105,21 +105,35 @@ export function BranchesSection({
           id="branchSpotlight"
           role="tabpanel"
           aria-labelledby={`tab-${current.id}`}
-          className="rounded-[28px] bg-md-surface-high border border-md-outline shadow-m3-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12"
+          className={`rounded-[28px] bg-md-surface-high border border-md-outline shadow-m3-sm overflow-hidden ${
+            current.id === 'verma' ? 'flex flex-col' : 'grid grid-cols-1 lg:grid-cols-12'
+          }`}
         >
-          <div className="lg:col-span-5 relative bg-md-surface-dark-2">
-            <div className="relative block w-full h-full min-h-[260px] lg:min-h-[380px] overflow-hidden">
+          {current.id === 'verma' ? (
+            <div className="w-full bg-md-surface-high border-b border-md-outline">
               <SafeImage
                 src={current.photo}
                 alt={current.photoAlt}
-                className={`w-full h-full ${
-                  current.id === 'verma' ? 'object-contain' : 'object-cover'
-                }`}
+                className="w-full h-auto block"
               />
             </div>
-          </div>
+          ) : (
+            <div className="lg:col-span-5 relative bg-md-surface-dim">
+              <div className="relative block w-full h-full min-h-[260px] lg:min-h-[380px] overflow-hidden">
+                <SafeImage
+                  src={current.photo}
+                  alt={current.photoAlt}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+          )}
 
-          <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <div
+            className={`p-6 sm:p-8 flex flex-col justify-between gap-6 ${
+              current.id === 'verma' ? '' : 'lg:col-span-7'
+            }`}
+          >
             <div className="flex flex-col gap-4">
               <div>
                 <span

@@ -86,7 +86,7 @@ export function Header({
 
       {/* Mobile Drawer Backdrop */}
       <div
-        className={`fixed inset-0 z-30 bg-[#08100e]/65 backdrop-blur-[2px] transition-opacity duration-200 md:hidden ${
+        className={`fixed inset-0 z-30 bg-[#0d1f1d]/65 backdrop-blur-[2px] transition-opacity duration-200 md:hidden ${
           drawerOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
         aria-hidden="true"
