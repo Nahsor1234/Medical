@@ -31,7 +31,7 @@ export function Hero({ onCopy }: HeroProps) {
               <p className="text-xs sm:text-sm font-semibold tracking-wide uppercase text-md-primary mb-2.5">
                 Kalchini • Alipurduar • West Bengal
               </p>
-              <h1 className="font-display font-extrabold tracking-tight leading-[1.08] text-[clamp(2.25rem,4.2vw,3.5rem)] text-md-on-surface">
+              <h1 className="font-display font-extrabold tracking-[-0.025em] leading-[1.06] text-[clamp(2.35rem,4.5vw,3.7rem)] text-[#3E7822]">
                 M/s Gayatri Medical Store
               </h1>
             </div>
