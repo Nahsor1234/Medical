@@ -15,8 +15,8 @@ export interface Branch {
   phones: string[];
   services: string[];
   mapQuery?: string;
-  photoFit: 'cover' | 'contain';
-  photoSize: { width: number; height: number };
+  miniSubtitle: string;
+  doctorCountLabel: string;
 }
 
 export interface Doctor {
@@ -29,14 +29,21 @@ export interface Doctor {
   branchLabel: string;
   schedule: string;
   days: string[];
-  /** Number to call to confirm timing; defaults to the main helpline. */
-  callNumber?: string;
 }
 
 export interface ImagingTest {
   id: string;
   name: string;
   sub: string;
+}
+
+export interface GalleryItem {
+  id: string;
+  src: string;
+  alt: string;
+  title: string;
+  caption: string;
+  lightboxTitle: string;
 }
 
 export interface Helpline {
@@ -48,9 +55,10 @@ export interface Helpline {
 }
 
 export const PHOTOS = {
-  gayatri: '/images/Img-1.webp',
-  verma: '/images/Img-3.webp',
+  gayatri: '/images/Img-1.png',
+  verma: '/images/Img-3.png',
   radhika: '/images/radhika.jpg',
+  lab: '/images/Img-4.png',
 } as const;
 
 export const BRANCH_ORDER: BranchId[] = ['gayatri', 'verma', 'radhika'];
@@ -64,10 +72,8 @@ export const BRANCHES: Record<BranchId, Branch> = {
     role: 'Main Shop • Chemist & Druggist',
     isMain: true,
     photo: PHOTOS.gayatri,
-    photoFit: 'cover',
-    photoSize: { width: 900, height: 1200 },
     photoAlt: 'M/s Gayatri Medical Store storefront in Kalchini, Alipurduar',
-    desc: 'Our primary 24×7 allopathic pharmacy opposite Uttar Latabari Rural Hospital. Stocked with prescription medicines, hospital essentials, and daily healthcare items, with visiting physicians and specialists.',
+    desc: 'Our primary 24×7 allopathic pharmacy opposite Uttar Latabari Rural Hospital. Stocked with prescription medicines, hospital essentials, and daily healthcare items, with 6 visiting physicians and specialists.',
     address:
       'Opposite Uttar Latabari Rural Hospital, Gandhi Nagar, Nimti Road, P.O. Kalchini, Uttar Latabari, Dist. Alipurduar, West Bengal (735214 / 735217)',
     hours: 'Open 24 Hours (Monday – Sunday)',
@@ -75,11 +81,13 @@ export const BRANCHES: Record<BranchId, Branch> = {
     services: [
       '24×7 Prescription Medicines',
       'Allopathic Chemist & Druggist',
-      'Visiting Doctors (OPD)',
+      '6 Visiting Doctors (OPD)',
       'Paytm & UPI Accepted',
       'Affordable / Subsidized Care',
     ],
     mapQuery: 'Gayatri+Medical+Store+Uttar+Latabari+Rural+Hospital+Kalchini+Alipurduar',
+    miniSubtitle: 'Open 24×7 • Opposite Uttar Latabari R.H.',
+    doctorCountLabel: '6 Visiting Doctors',
   },
   verma: {
     id: 'verma',
@@ -89,13 +97,11 @@ export const BRANCHES: Record<BranchId, Branch> = {
     role: 'Branch • Diagnostics & Clinical Lab',
     isMain: false,
     photo: PHOTOS.verma,
-    photoFit: 'contain',
-    photoSize: { width: 1400, height: 525 },
     photoAlt:
       'Verma Diagnostic Centre signboard listing Ultrasound, Digital X-Ray, Pathology, ECG and Echocardiography',
     desc: 'Dedicated imaging, cardiac testing, and pathology branch of Gayatri Medical Store. Offers Ultrasound (USG), Digital X-Ray, Dental X-Ray, 12-Lead ECG, Echocardiography, clinical lab panels, and Home Sample Collection.',
     address:
-      'Near Uttar Latabari R.H. (Rural Hospital), P.O. Kalchini, Dist. Alipurduar, West Bengal',
+      'Near Uttar Lothabari R.H. (Rural Hospital), P.O. Kalchini, Dist. Alipurduar, West Bengal',
     hours: 'Daily Diagnostics • Specialist OPD & USG on scheduled days',
     phones: ['7363099741', '9735035830'],
     services: [
@@ -106,6 +112,8 @@ export const BRANCHES: Record<BranchId, Branch> = {
       'Pathology (Blood, Urine & Stool)',
       'Home Sample Collection',
     ],
+    miniSubtitle: 'USG, X-Ray, ECG, Echo & Pathology',
+    doctorCountLabel: '7 Visiting Doctors',
   },
   radhika: {
     id: 'radhika',
@@ -115,13 +123,11 @@ export const BRANCHES: Record<BranchId, Branch> = {
     role: 'Branch • Homoeopathic Pharmacy',
     isMain: false,
     photo: PHOTOS.radhika,
-    photoFit: 'cover',
-    photoSize: { width: 960, height: 540 },
     photoAlt: 'M/s Radhika Homeo Pharmacy storefront near R.H. Hospital',
     desc: 'Our dedicated homoeopathy branch located near R.H. Hospital, carrying classical homoeopathic dilutions, mother tinctures, and biochemic remedies alongside specialist homoeopathy consultation.',
     address:
       'Near R.H. Hospital (Uttar Latabari Rural Hospital), P.O. Kalchini, Dist. Alipurduar, West Bengal',
-    hours: 'Call for daily pharmacy & doctor timings',
+    hours: 'Call 73630 99741 for daily pharmacy & doctor timings',
     phones: ['7363099741', '9735035830'],
     services: [
       'Homoeopathic Dilutions',
@@ -129,6 +135,8 @@ export const BRANCHES: Record<BranchId, Branch> = {
       'BHMS Doctor Consultation',
       'Paytm & UPI Accepted',
     ],
+    miniSubtitle: 'Homoeopathic remedies & BHMS care',
+    doctorCountLabel: '1 Visiting Doctor',
   },
 };
 
@@ -175,7 +183,7 @@ export const DOCTORS: Doctor[] = [
     reg: '',
     branch: 'gayatri',
     branchLabel: 'Gayatri Medical (Main)',
-    schedule: 'Call to confirm',
+    schedule: 'Call 73630 99741 to confirm',
     days: ['Appointment'],
   },
   {
@@ -186,7 +194,7 @@ export const DOCTORS: Doctor[] = [
     reg: '',
     branch: 'gayatri',
     branchLabel: 'Gayatri Medical (Main)',
-    schedule: 'Call to confirm',
+    schedule: 'Call 73630 99741 to confirm',
     days: ['Appointment'],
   },
   {
@@ -197,7 +205,7 @@ export const DOCTORS: Doctor[] = [
     reg: '',
     branch: 'gayatri',
     branchLabel: 'Gayatri Medical (Main)',
-    schedule: 'Call to confirm',
+    schedule: 'Call 73630 99741 to confirm',
     days: ['Appointment'],
   },
   // Verma Diagnostic Centre (Branch)
@@ -253,9 +261,8 @@ export const DOCTORS: Doctor[] = [
     reg: 'Reg. No. 83065 (WBMC)',
     branch: 'verma',
     branchLabel: 'Verma Diagnostic (Branch)',
-    schedule: 'Call to confirm',
+    schedule: 'Call 97350 35830 to confirm',
     days: ['Appointment'],
-    callNumber: '9735035830',
   },
   {
     id: 'd12',
@@ -265,9 +272,8 @@ export const DOCTORS: Doctor[] = [
     reg: 'Reg. No. 75157 (WBHC)',
     branch: 'verma',
     branchLabel: 'Verma Diagnostic (Branch)',
-    schedule: 'Call to confirm',
+    schedule: 'Call 97350 35830 to confirm',
     days: ['Appointment'],
-    callNumber: '9735035830',
   },
   {
     id: 'd13',
@@ -277,7 +283,7 @@ export const DOCTORS: Doctor[] = [
     reg: '',
     branch: 'verma',
     branchLabel: 'Verma Diagnostic (Branch)',
-    schedule: 'Call to confirm',
+    schedule: 'Call 73630 99741 to confirm',
     days: ['Appointment'],
   },
   // Radhika Homeo Pharmacy (Branch)
@@ -289,9 +295,19 @@ export const DOCTORS: Doctor[] = [
     reg: '',
     branch: 'radhika',
     branchLabel: 'Radhika Homeo (Branch)',
-    schedule: 'Call to confirm',
+    schedule: 'Call 73630 99741 to confirm',
     days: ['Appointment'],
   },
+];
+
+export const DAY_FILTERS: { value: string; label: string }[] = [
+  { value: 'all', label: 'All Days' },
+  { value: 'Sunday', label: 'Sunday' },
+  { value: 'Monday', label: 'Monday' },
+  { value: 'Tuesday', label: 'Tuesday' },
+  { value: 'Wednesday', label: 'Wednesday' },
+  { value: 'Friday', label: 'Friday' },
+  { value: 'Appointment', label: 'Call to Confirm' },
 ];
 
 export const IMAGING_TESTS: ImagingTest[] = [
@@ -335,6 +351,41 @@ export const LAB_DEPTS: string[] = [
   'Urine Analysis',
 ];
 
+export const GALLERY_ITEMS: GalleryItem[] = [
+  {
+    id: 'gayatri',
+    src: PHOTOS.gayatri,
+    alt: 'M/s Gayatri Medical Store main entrance and counter',
+    title: 'M/s Gayatri Medical Store',
+    caption: 'Main Shop • 24×7 Chemist & Druggist',
+    lightboxTitle: 'M/s Gayatri Medical Store (Main Shop) — P.O. Kalchini, Dist. Alipurduar',
+  },
+  {
+    id: 'verma',
+    src: PHOTOS.verma,
+    alt: 'Verma Diagnostic Centre outdoor signboard',
+    title: 'Verma Diagnostic Centre',
+    caption: 'Branch • USG, Digital X-Ray, ECG, Echo',
+    lightboxTitle: 'Verma Diagnostic Centre (Branch) — Near Uttar Lothabari RH, Kalchini',
+  },
+  {
+    id: 'radhika',
+    src: PHOTOS.radhika,
+    alt: 'M/s Radhika Homeo Pharmacy storefront and shelves',
+    title: 'M/s Radhika Homeo Pharmacy',
+    caption: 'Branch • Homoeopathic Remedies & Care',
+    lightboxTitle: 'M/s Radhika Homeo Pharmacy (Branch) — Near R.H. Hospital, Kalchini',
+  },
+  {
+    id: 'lab',
+    src: PHOTOS.lab,
+    alt: 'Clinical pathology laboratory board with test departments',
+    title: 'Clinical Pathology Lab',
+    caption: 'Branch • Home Sample Collection',
+    lightboxTitle: 'Clinical Pathology Laboratory — Home Sample Collection: 7363099741 / 9735035830',
+  },
+];
+
 export const HELPLINES: Helpline[] = [
   {
     id: 'main',
@@ -376,34 +427,6 @@ export const BOOKING_BRANCH_OPTIONS = [
   'Verma Diagnostic Centre (Branch)',
   'M/s Radhika Homeo Pharmacy (Branch)',
 ] as const;
-
-export const DOCTOR_SERVICE = 'Doctor Consultation';
-
-/** For every service except a doctor consultation, the branch is implied. */
-export const SERVICE_DEFAULT_BRANCH: Record<string, string | undefined> = {
-  'Lab Test / Home Sample Collection': BOOKING_BRANCH_OPTIONS[1],
-  'Medicine Availability Check': BOOKING_BRANCH_OPTIONS[0],
-  'Homoeopathy Enquiry': BOOKING_BRANCH_OPTIONS[2],
-};
-
-export const MAIN_PHONE = HELPLINES[0].raw;
-export const WHATSAPP_URL = 'https://wa.me/91' + MAIN_PHONE;
-
-/** Weekday name in India (the shop's time zone), e.g. "Sunday". */
-export function getTodayName(now: Date = new Date()): string {
-  return new Intl.DateTimeFormat('en-US', {
-    weekday: 'long',
-    timeZone: 'Asia/Kolkata',
-  }).format(now);
-}
-
-export function isAvailableToday(doc: Doctor, today: string = getTodayName()): boolean {
-  return doc.days.includes(today);
-}
-
-export function getDoctorCount(branchId?: BranchId): number {
-  return branchId ? DOCTORS.filter((d) => d.branch === branchId).length : DOCTORS.length;
-}
 
 export function formatPhoneDisplay(raw: string): string {
   return raw.length === 10 ? `+91 ${raw.slice(0, 5)} ${raw.slice(5)}` : raw;

@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import {
   AlertCircle,
-  AlertTriangle,
   CheckCircle2,
   Copy,
   MapPin,
@@ -12,11 +11,7 @@ import {
 import {
   BOOKING_BRANCH_OPTIONS,
   BOOKING_SERVICES,
-  BRANCHES,
-  DOCTOR_SERVICE,
   HELPLINES,
-  SERVICE_DEFAULT_BRANCH,
-  WHATSAPP_URL,
 } from '../data/storeData';
 
 export interface BookingPrefill {
@@ -54,11 +49,6 @@ export function ContactSection({ prefill, onCopy, onNotify }: ContactSectionProp
   const [nameError, setNameError] = useState(false);
   const [phoneError, setPhoneError] = useState(false);
   const [summaryText, setSummaryText] = useState('');
-
-  // Only a doctor consultation needs the visitor to choose a location;
-  // every other service already belongs to one branch.
-  const isDoctorService = service === DOCTOR_SERVICE;
-  const effectiveBranch = isDoctorService ? branch : (SERVICE_DEFAULT_BRANCH[service] ?? branch);
 
   const nameRef = useRef<HTMLInputElement>(null);
   const phoneRef = useRef<HTMLInputElement>(null);
@@ -100,16 +90,18 @@ export function ContactSection({ prefill, onCopy, onNotify }: ContactSectionProp
       return;
     }
 
+    const refId = `GMS-${Math.floor(1000 + Math.random() * 9000)}`;
     const summary = [
+      `Ref: ${refId}`,
       `Name: ${name.trim()}`,
       `Mobile: ${phone.trim()}`,
       `Service: ${service}`,
-      `Location: ${effectiveBranch}`,
+      `Location: ${branch}`,
       `Details: ${details.trim() || 'General enquiry'}`,
     ].join('\n');
 
     setSummaryText(summary);
-    onNotify('WhatsApp enquiry ready to send');
+    onNotify(`Booking summary ${refId} ready`);
 
     window.setTimeout(() => {
       confirmRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -117,13 +109,13 @@ export function ContactSection({ prefill, onCopy, onNotify }: ContactSectionProp
   }
 
   const whatsappHref = summaryText
-    ? `${WHATSAPP_URL}?text=${encodeURIComponent('Hello Gayatri Medical Store,\n' + summaryText)}`
-    : WHATSAPP_URL;
+    ? `https://wa.me/917363099741?text=${encodeURIComponent('Hello Gayatri Medical Store,\n' + summaryText)}`
+    : 'https://wa.me/917363099741';
 
   return (
     <section
       id="contact"
-      className="scroll-mt-16 py-14 sm:py-16 lg:py-20 bg-md-bg border-t border-md-outline"
+      className="py-14 sm:py-16 lg:py-20 bg-md-bg border-t border-md-outline"
     >
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         <div className="max-w-[680px] mb-8">
@@ -132,23 +124,11 @@ export function ContactSection({ prefill, onCopy, onNotify }: ContactSectionProp
             Appointments &amp; Enquiries
           </span>
           <h2 className="font-display font-bold tracking-tight text-[clamp(1.65rem,3vw,2.25rem)] leading-tight text-md-on-surface mb-2.5">
-            Enquire about a doctor, lab test, or medicine
+            Request a doctor slot, lab test, or medicine check
           </h2>
           <p className="text-[0.975rem] leading-relaxed text-md-on-surface-muted">
-            Fill out the form to prepare a WhatsApp message to our counter, or call our main
-            pharmacy and lab desks directly.
-          </p>
-        </div>
-
-        <div
-          role="note"
-          className="mb-6 flex items-start gap-3 rounded-2xl border border-md-secondary/40 bg-md-secondary-container text-md-on-secondary-container p-4 text-sm leading-relaxed"
-        >
-          <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
-          <p>
-            <strong className="font-bold">Emergency?</strong> Call 112 or go to the nearest
-            hospital — Uttar Latabari Rural Hospital is opposite our main shop. Prescription
-            medicines are supplied only against a valid prescription.
+            Fill out the quick form to generate a ready-to-send WhatsApp booking summary, or call
+            our main pharmacy and lab desks directly.
           </p>
         </div>
 
@@ -227,7 +207,7 @@ export function ContactSection({ prefill, onCopy, onNotify }: ContactSectionProp
                   }`}
                 />
                 <span id="phone-help" className="text-xs text-md-on-surface-muted">
-                  Included in the WhatsApp message so our counter can call you back.
+                  Used only so our counter can confirm your timing or medicine availability.
                 </span>
                 {phoneError && (
                   <span
@@ -262,29 +242,27 @@ export function ContactSection({ prefill, onCopy, onNotify }: ContactSectionProp
                 </select>
               </div>
 
-              {isDoctorService && (
-                <div className="flex flex-col gap-1.5">
-                  <label
-                    htmlFor="bookingBranch"
-                    className="text-sm font-semibold text-md-on-surface"
-                  >
-                    Preferred Location
-                  </label>
-                  <select
-                    id="bookingBranch"
-                    name="bookingBranch"
-                    value={branch}
-                    onChange={(e) => setBranch(e.target.value)}
-                    className="w-full h-11 px-3.5 rounded-xl bg-md-surface border border-md-outline text-sm text-md-on-surface focus:border-md-primary focus:outline-none transition-colors"
-                  >
-                    {BOOKING_BRANCH_OPTIONS.map((opt) => (
-                      <option key={opt} value={opt}>
-                        {opt}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              )}
+              <div className="flex flex-col gap-1.5">
+                <label
+                  htmlFor="bookingBranch"
+                  className="text-sm font-semibold text-md-on-surface"
+                >
+                  Preferred Location
+                </label>
+                <select
+                  id="bookingBranch"
+                  name="bookingBranch"
+                  value={branch}
+                  onChange={(e) => setBranch(e.target.value)}
+                  className="w-full h-11 px-3.5 rounded-xl bg-md-surface border border-md-outline text-sm text-md-on-surface focus:border-md-primary focus:outline-none transition-colors"
+                >
+                  {BOOKING_BRANCH_OPTIONS.map((opt) => (
+                    <option key={opt} value={opt}>
+                      {opt}
+                    </option>
+                  ))}
+                </select>
+              </div>
 
               <div className="flex flex-col gap-1.5">
                 <label
@@ -309,7 +287,7 @@ export function ContactSection({ prefill, onCopy, onNotify }: ContactSectionProp
                 className="w-full h-12 rounded-full bg-md-primary text-md-on-primary hover:bg-md-primary-hover text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
-                Prepare WhatsApp Enquiry
+                Prepare Booking Summary
               </button>
             </form>
 
@@ -322,11 +300,11 @@ export function ContactSection({ prefill, onCopy, onNotify }: ContactSectionProp
               >
                 <div>
                   <h3 className="font-display text-base font-bold text-md-on-surface">
-                    Enquiry ready
+                    Booking request ready
                   </h3>
                   <p className="text-xs sm:text-sm text-md-on-surface-muted mt-0.5">
-                    Nothing is sent until you tap Send on WhatsApp. You can also call our counter
-                    to confirm your exact slot:
+                    Share this summary on WhatsApp or call our counter directly to confirm your
+                    exact slot:
                   </p>
                 </div>
                 <pre className="p-3.5 rounded-xl bg-md-surface-high border border-md-outline text-xs sm:text-[0.82rem] leading-relaxed whitespace-pre-wrap font-body text-md-on-surface tabular-nums">
@@ -344,7 +322,7 @@ export function ContactSection({ prefill, onCopy, onNotify }: ContactSectionProp
                   </a>
                   <button
                     type="button"
-                    onClick={() => onCopy(summaryText, 'Enquiry copied')}
+                    onClick={() => onCopy(summaryText, 'Booking summary copied')}
                     className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-full border border-md-outline bg-md-surface-high text-md-on-surface hover:bg-md-surface-dim text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer"
                   >
                     <Copy className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -374,18 +352,27 @@ export function ContactSection({ prefill, onCopy, onNotify }: ContactSectionProp
                       {line.label}
                     </span>
                   </div>
-                  <a
-                    href={`tel:+91${line.raw}`}
-                    aria-label={`Call ${line.display}`}
-                    className={`shrink-0 h-10 px-4 rounded-full inline-flex items-center justify-center gap-2 text-sm font-semibold transition-colors ${
-                      line.primary
-                        ? 'bg-md-primary text-md-on-primary hover:bg-md-primary-hover'
-                        : 'bg-md-primary-container text-md-on-primary-container hover:opacity-90'
-                    }`}
-                  >
-                    <Phone className="w-4 h-4" aria-hidden="true" />
-                    Call
-                  </a>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <a
+                      href={`tel:+91${line.raw}`}
+                      aria-label={`Call ${line.raw}`}
+                      className={`w-10 h-10 rounded-full inline-flex items-center justify-center transition-colors ${
+                        line.primary
+                          ? 'bg-md-primary text-md-on-primary hover:bg-md-primary-hover'
+                          : 'bg-md-primary-container text-md-on-primary-container hover:opacity-90'
+                      }`}
+                    >
+                      <Phone className="w-4 h-4" aria-hidden="true" />
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => onCopy(line.raw, `Phone number ${line.display} copied`)}
+                      aria-label={`Copy ${line.raw}`}
+                      className="w-10 h-10 rounded-full border border-md-outline bg-md-surface-high text-md-on-surface hover:bg-md-surface-dim inline-flex items-center justify-center transition-colors cursor-pointer"
+                    >
+                      <Copy className="w-4 h-4" aria-hidden="true" />
+                    </button>
+                  </div>
                 </div>
               ))}
             </div>
@@ -395,17 +382,15 @@ export function ContactSection({ prefill, onCopy, onNotify }: ContactSectionProp
                 Location &amp; Landmark
               </h3>
               <p className="text-sm leading-relaxed text-md-on-surface-muted">
-                {BRANCHES.gayatri.address}
+                Opposite Uttar Latabari Rural Hospital (R.H. Hospital), Gandhi Nagar, Nimti Road,
+                P.O. Kalchini, Uttar Latabari, Dist. Alipurduar, West Bengal —{' '}
+                <span className="tabular-nums font-medium text-md-on-surface">
+                  735214 / 735217
+                </span>
+                .
               </p>
-              <iframe
-                title="Map showing M/s Gayatri Medical Store opposite Uttar Latabari Rural Hospital, Kalchini"
-                src="https://www.google.com/maps?q=Gayatri+Medical+Store+Uttar+Latabari+Rural+Hospital+Kalchini+Alipurduar&output=embed"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="w-full h-56 rounded-2xl border border-md-outline bg-md-surface-dim"
-              />
               <a
-                href={`https://www.google.com/maps/search/?api=1&query=${BRANCHES.gayatri.mapQuery}`}
+                href="https://www.google.com/maps/search/?api=1&query=Gayatri+Medical+Store+Uttar+Latabari+Rural+Hospital+Kalchini+Alipurduar"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="self-start inline-flex items-center gap-2 h-10 px-4 rounded-full bg-md-primary-container text-md-on-primary-container hover:opacity-90 text-xs font-semibold transition-opacity"

@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react';
 import { Menu, Phone, Plus, X } from 'lucide-react';
-import { BRANCH_ORDER, DOCTORS, MAIN_PHONE, formatPhoneDisplay } from '../data/storeData';
 
 interface HeaderProps {
   drawerOpen: boolean;
@@ -9,13 +8,11 @@ interface HeaderProps {
 }
 
 const NAV_LINKS = [
-  { href: '#branches', label: 'Branches', drawerLabel: `Our ${BRANCH_ORDER.length} Locations` },
-  { href: '#verma-services', label: 'Services', drawerLabel: 'Diagnostic Services' },
-  { href: '#doctors', label: 'Doctors', drawerLabel: `Visiting Doctors (${DOCTORS.length})` },
-  { href: '#contact', label: 'Contact', drawerLabel: 'Enquire / Call' },
+  { href: '#branches', label: 'Branches', drawerLabel: 'Our 3 Locations' },
+  { href: '#doctors', label: 'Doctors', drawerLabel: 'Visiting Doctors (14)' },
+  { href: '#gallery', label: 'Photos', drawerLabel: 'Shop Photos' },
+  { href: '#contact', label: 'Contact', drawerLabel: 'Book Appointment / Call' },
 ];
-
-const CALL_LABEL = formatPhoneDisplay(MAIN_PHONE).replace('+91 ', '');
 
 export function Header({
   drawerOpen,
@@ -72,13 +69,6 @@ export function Header({
             >
               Book Slot
             </a>
-            <a
-              href={`tel:+91${MAIN_PHONE}`}
-              aria-label={`Call ${CALL_LABEL}`}
-              className="md:hidden w-11 h-11 rounded-full bg-md-primary-on-dark text-md-on-primary-dark hover:bg-md-primary-on-dark-hover inline-flex items-center justify-center transition-colors shrink-0"
-            >
-              <Phone className="w-5 h-5" aria-hidden="true" />
-            </a>
             <button
               ref={openBtnRef}
               type="button"
@@ -114,7 +104,7 @@ export function Header({
       >
         <div className="flex items-center justify-between gap-3">
           <strong className="font-display text-base font-bold text-md-on-dark">
-            Gayatri Medical Store
+            Gayatri Medical Group
           </strong>
           <button
             ref={closeBtnRef}
@@ -141,11 +131,11 @@ export function Header({
         </nav>
 
         <a
-          href={`tel:+91${MAIN_PHONE}`}
+          href="tel:+917363099741"
           className="mt-auto inline-flex items-center justify-center gap-2 h-12 px-5 rounded-full bg-md-primary-on-dark text-md-on-primary-dark hover:bg-md-primary-on-dark-hover text-sm font-semibold transition-colors tabular-nums"
         >
           <Phone className="w-4 h-4" aria-hidden="true" />
-          Call {CALL_LABEL}
+          Call 73630 99741
         </a>
       </aside>
     </>

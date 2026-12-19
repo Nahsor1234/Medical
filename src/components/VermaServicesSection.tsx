@@ -1,34 +1,62 @@
-import {
-  Activity,
-  Bone,
-  CalendarPlus,
-  FlaskConical,
-  HeartPulse,
-  Microscope,
-  Smile,
-  Waves,
-  type LucideIcon,
-} from 'lucide-react';
-import { IMAGING_TESTS, LAB_DEPTS } from '../data/storeData';
+import { CalendarPlus, Microscope } from 'lucide-react';
+import { SafeImage } from './SafeImage';
 
 interface VermaServicesSectionProps {
   onBookService: (serviceName: string) => void;
 }
 
-const SERVICE_ICONS: Record<string, LucideIcon> = {
-  usg: Waves,
-  xray: Bone,
-  'dental-xray': Smile,
-  ecg: Activity,
-  echo: HeartPulse,
-  pathology: FlaskConical,
-};
+const VERMA_SERVICES = [
+  {
+    id: 'usg',
+    title: 'Ultrasound (USG)',
+    sub: 'Abdomen, pregnancy & routine diagnostic scans with specialist radiologists.',
+    image: '/images/services/usg.jpg',
+    alt: 'Modern ultrasound scanner equipment in a clinical examination room',
+  },
+  {
+    id: 'xray',
+    title: 'Digital X-Ray',
+    sub: 'High-clarity chest, bone & routine digital radiographs with quick reporting.',
+    image: '/images/services/xray.jpg',
+    alt: 'Digital posteroanterior chest radiograph X-ray image',
+  },
+  {
+    id: 'dental-xray',
+    title: 'Dental Digital X-Ray',
+    sub: 'Targeted dental panoramic and root imaging for accurate jaw evaluation.',
+    image: '/images/services/dental-xray.jpg',
+    alt: 'Dental panoramic digital X-ray radiograph showing teeth and jaw',
+  },
+  {
+    id: 'ecg',
+    title: 'Digital ECG (12 Leads)',
+    sub: '12-lead electrocardiogram recording for rapid cardiac rhythm screening.',
+    image: '/images/services/ecg.jpg',
+    alt: 'Normal 12-lead ECG electrocardiogram chart printout',
+  },
+  {
+    id: 'echo',
+    title: 'Echocardiography (Eco-Cardiography)',
+    sub: 'Cardiac ultrasound imaging to assess heart chambers, valves & function.',
+    image: '/images/services/echo.jpg',
+    alt: 'Four-chamber cardiac echocardiogram ultrasound scan',
+  },
+  {
+    id: 'pathology',
+    title: 'Pathology (Blood, Urine & Stool testing)',
+    sub: 'Daily diagnostic sample testing with home sample collection available.',
+    image: '/images/services/pathology.jpg',
+    alt: 'Color-coded clinical laboratory blood collection vials',
+  },
+] as const;
 
-export function VermaServicesSection({ onBookService }: VermaServicesSectionProps) {
+export function VermaServicesSection({
+  onBookService,
+}: VermaServicesSectionProps) {
   return (
     <section
       id="verma-services"
-      className="scroll-mt-16 py-12 sm:py-14 lg:py-16 bg-md-surface border-t border-md-outline"
+      className="py-12 sm:py-14 lg:py-16 bg-md-surface border-t border-md-outline"
     >
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
@@ -38,11 +66,11 @@ export function VermaServicesSection({ onBookService }: VermaServicesSectionProp
               Verma Diagnostic Centre • Branch
             </span>
             <h2 className="font-display font-bold tracking-tight text-[clamp(1.55rem,2.8vw,2.15rem)] leading-tight text-md-on-surface mb-1.5">
-              Imaging, cardiac tests &amp; pathology
+              Our Verma Diagnostic Centre Services
             </h2>
             <p className="text-[0.95rem] leading-relaxed text-md-on-surface-muted">
-              Diagnostic services at Verma Diagnostic Centre. Specialist scan days are listed in the
-              doctors schedule below.
+              Imaging, cardiac diagnostics, and clinical pathology near Uttar Latabari Rural
+              Hospital, Kalchini.
             </p>
           </div>
 
@@ -56,41 +84,34 @@ export function VermaServicesSection({ onBookService }: VermaServicesSectionProp
           </button>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {IMAGING_TESTS.map((test) => {
-            const Icon = SERVICE_ICONS[test.id] ?? Microscope;
-            return (
-              <article
-                key={test.id}
-                className="p-5 rounded-2xl bg-md-surface-high border border-md-outline flex items-start gap-4"
-              >
-                <span
-                  className="w-12 h-12 rounded-2xl bg-md-primary-container text-md-on-primary-container grid place-items-center shrink-0"
-                  aria-hidden="true"
-                >
-                  <Icon className="w-6 h-6" />
-                </span>
-                <div className="min-w-0">
-                  <h3 className="font-display text-base font-bold text-md-on-surface leading-snug mb-1">
-                    {test.name}
+        {/* 6 Services Grid (2 per row, 3 rows) */}
+        <div className="grid grid-cols-2 gap-3 sm:gap-4">
+          {VERMA_SERVICES.map((service) => (
+            <article
+              key={service.id}
+              className="rounded-2xl overflow-hidden bg-md-surface-high border border-md-outline transition-colors flex flex-col"
+            >
+              <div className="relative block w-full aspect-[16/10] overflow-hidden bg-md-surface-dim">
+                <SafeImage
+                  src={service.image}
+                  alt={service.alt}
+                  loading="lazy"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+
+              <div className="p-3 sm:p-4 flex-1 flex flex-col justify-between gap-1.5">
+                <div>
+                  <h3 className="font-display text-[0.84rem] sm:text-[0.98rem] font-bold text-md-on-surface leading-snug mb-0.5 sm:mb-1">
+                    {service.title}
                   </h3>
-                  <p className="text-sm leading-relaxed text-md-on-surface-muted">{test.sub}</p>
-                  {test.id === 'pathology' && (
-                    <ul className="flex flex-wrap gap-1.5 mt-3" aria-label="Laboratory departments">
-                      {LAB_DEPTS.map((dept) => (
-                        <li
-                          key={dept}
-                          className="text-xs font-medium px-2.5 py-1 rounded-full bg-md-surface border border-md-outline text-md-on-surface"
-                        >
-                          {dept}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
+                  <p className="text-[0.72rem] sm:text-[0.82rem] leading-relaxed text-md-on-surface-muted">
+                    {service.sub}
+                  </p>
                 </div>
-              </article>
-            );
-          })}
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>
